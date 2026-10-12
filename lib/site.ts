@@ -11,6 +11,7 @@ export const SITE = {
   email: "info@rapidplumbersdubai.com",
   address: "Business Bay, Dubai, UAE",
   notifyEmail: "iqbalsaid99@gmail.com", // form enquiries are emailed here via Resend
+  gaId: "G-FJQRD368PR", // Google Analytics 4 measurement ID
   operator: "Top Tier Technical Services",
   operatorUrl: "https://toptiertechservices.com",
   hours: "24 hours, 7 days a week",
