@@ -1,0 +1,165 @@
+export const STEPS: [string, string][] = [
+  ["Tell us the problem", "Call, WhatsApp or book online. Describe what’s wrong and send a photo if you can."],
+  ["We confirm a slot and price", "We agree an arrival window and explain how labour and parts are charged before anyone is sent."],
+  ["Plumber arrives and diagnoses", "Your plumber inspects the issue, explains the cause in plain language and confirms the fix."],
+  ["Fixed, tested and cleaned up", "The repair is done, tested for leaks and the work area is left clean."],
+];
+
+export const WHY: [string, string][] = [
+  ["Background-checked plumbers", "Every plumber is vetted, trained and experienced before they enter your home."],
+  ["Upfront, transparent pricing", "Labour and spare parts are explained before work starts, so the final bill is no surprise."],
+  ["On time, 24/7", "We offer set arrival windows, and emergency call-outs are available day and night."],
+  ["Work you can rely on", "We test every repair before leaving, and if the problem returns we come back to fix it."],
+  ["Clean and respectful", "We protect floors, tidy up afterwards and treat your home as our own."],
+  ["Fair market-rate parts", "Genuine spare parts at market rates, or we fit parts you have already bought."],
+];
+
+export const SERVICE_EXTRA: Record<string, { details: string[]; tips: string[] }> = {
+  "quick-fix-plumber": {
+    details: [
+      "Not every plumbing problem needs a long visit. A dripping tap, a loose connection or a cistern that won’t stop running can often be sorted in half an hour.",
+      "A short visit keeps things simple: your plumber arrives, finds the cause, fixes it and tests it. If something bigger turns up, you’ll be told straight away and can choose how to proceed.",
+    ],
+    tips: ["Describe the problem when you book so we bring the right parts.", "Send a photo of the fault if you can.", "Make sure the plumber can reach the area.", "Group two or three small jobs into an hourly booking instead."],
+  },
+  "buy-jet-spray": {
+    details: [
+      "A jet spray is a small purchase, but a good one saves repeated repairs. Plastic models are light and affordable, while brass models stand up better to daily use and hard water.",
+      "We can supply the jet spray and fit it during the same visit, so you aren’t left hunting for the right size or connector.",
+    ],
+    tips: ["Choose brass if you want it to last.", "Replace the hose and angle valve together if they’re old.", "Keep the angle valve closed when the spray isn’t in use.", "Ask about installation when you order."],
+  },
+  "emergency-plumber": {
+    details: [
+      "Plumbing emergencies rarely happen at a convenient time. A pipe can burst in the middle of the night, a toilet can overflow while you’re away, or a water heater can start leaking onto a ceiling. In apartments, one uncontrolled leak can also damage the units below, so quick action matters.",
+      "Our emergency plumbers focus first on stopping the water and limiting damage, then on a lasting repair. Where a part isn’t available on the spot, we make the situation safe and return with the right fitting as soon as possible.",
+    ],
+    tips: ["Know where your main water isolation valve is and how to close it.", "Switch off the water heater if a pipe near it is leaking.", "Turn off electricity to wet areas only if you can do so safely.", "Take photos of the damage for your landlord or insurer."],
+  },
+  "hourly-plumber": {
+    details: [
+      "Booking by the hour is the easiest way to get several small jobs done at once. Instead of paying a separate call-out for each problem, you get a plumber’s time and work through your list in one visit.",
+      "It suits new tenants, landlords preparing a unit, and anyone with a growing list of minor fixes: a dripping tap, a running cistern, a loose shower hose, a slow basin and a wobbly mixer.",
+    ],
+    tips: ["Write your list before the visit so nothing is forgotten.", "Put the most important jobs first.", "Buy specific fittings in advance if you have a preferred brand, or let us supply them.", "Make sure water can be shut off to each area."],
+  },
+  "drain-blockage-removal": {
+    details: [
+      "Most drain blockages build up gradually: hair and soap in bathrooms, grease and food in kitchens, and dirt and leaves in balcony drains. By the time water backs up, the blockage is often well established.",
+      "We use plungers, hand augers and drain machines to clear the line fully, then flush it to confirm water flows freely. We avoid harsh chemical cleaners, which can damage pipes and are unsafe to leave standing in a sink.",
+    ],
+    tips: ["Use a hair catch in showers and basins.", "Never pour cooking oil down the kitchen sink.", "Flush only toilet paper — not wipes, even if the label says flushable.", "Clear balcony drains of leaves and dust before heavy rain."],
+  },
+  "leakage-repair": {
+    details: [
+      "A tap that drips once a second can waste thousands of litres a year, and a slow leak under a basin can quietly rot cabinets and ruin flooring. Fixing leaks early is almost always cheaper than repairing the damage they cause.",
+      "Most leaks come from worn washers and cartridges, loose connections, cracked hoses or tired seals. We identify the source, replace the faulty part and test under pressure before we leave.",
+    ],
+    tips: ["Check under sinks regularly for damp or stains.", "Watch your water bill for unexplained increases.", "Replace flexible hoses every few years.", "Don’t over-tighten connections — it can crack fittings."],
+  },
+  "leak-detection": {
+    details: [
+      "Not every leak is visible. Water can travel along pipes and show up far from its source, or stay hidden behind tiles and under floors until damage appears. Guessing leads to unnecessary opening-up.",
+      "Our approach is to confirm there is a leak, isolate the section of pipe, then pinpoint the position using non-invasive checks. You get a clear explanation of what was found and what repair is recommended.",
+    ],
+    tips: ["Turn off every tap and check whether the water meter still moves.", "Look for new damp patches, bubbling paint or lifting tiles.", "Listen for water running when everything is off.", "Act quickly — hidden leaks get worse over time."],
+  },
+  "tap-mixer-repair-installation": {
+    details: [
+      "Taps and mixers are used dozens of times a day, so they wear out. Typical faults are dripping spouts, stiff or loose handles, reduced flow caused by limescale, and leaks at the base.",
+      "Depending on the age and condition of the tap, a repair — a new cartridge, washer or seal — is often enough. If it’s beyond economic repair, we’ll fit a new tap or mixer and check the connections underneath.",
+    ],
+    tips: ["Descale aerators with vinegar to restore flow.", "Don’t force a stiff handle — it usually means a worn cartridge.", "Check the isolation valves under the sink work before the visit.", "Choose taps with standard fittings so spare parts are easy to find."],
+  },
+  "shower-installation": {
+    details: [
+      "A new shower head can improve your daily routine and cut limescale problems. We install fixed round and rectangular heads, rain heads and hand showers, and replace worn hoses and holders.",
+      "Each installation is sealed correctly with thread tape, checked for leaks at the arm and wall connection, and tested at both hot and cold temperatures.",
+    ],
+    tips: ["Check the thread size of your shower arm before buying.", "Soak limescaled heads in vinegar to restore spray.", "Replace hoses showing kinks or cracks.", "Bring in a friend’s help for heavy rain heads if you plan to install yourself."],
+  },
+  "toilet-repair": {
+    details: [
+      "Most toilet problems are simple: a worn flapper, a faulty fill valve, a cracked seat or a partial blockage. Left alone, a running cistern can waste a surprising amount of water every day.",
+      "We repair the cistern internals, replace seats and fittings, and clear blockages without damaging the pan. If the toilet needs to be replaced, we can install a new one and test the flush and seal.",
+    ],
+    tips: ["Add a few drops of food colouring to the cistern — if it shows in the bowl, you have a leak.", "Don’t use bleach tablets in the cistern; they damage rubber seals.", "Avoid flushing wipes, cotton buds and paper towels.", "Keep a plunger handy."],
+  },
+  "jet-spray-installation": {
+    details: [
+      "A jet spray (shattaf) is a daily-use fitting in most Dubai bathrooms, so a leaking hose or sticking trigger quickly becomes annoying. Most issues come from worn hoses, tired valves or loose connections.",
+      "We replace hoses and heads, fit new angle valves where needed, and install new jet sprays with a secure holder. Brass options last longer in the harsh bathroom environment.",
+    ],
+    tips: ["Close the angle valve when you’re away for long periods.", "Replace the hose at the first sign of bulging or cracks.", "Choose brass or chrome-plated brass for durability.", "Don’t overtighten plastic fittings."],
+  },
+  "water-heater-service": {
+    details: [
+      "Water heaters work hard in Dubai homes, and hard water scales the element and tank. Common faults include no hot water, slow heating, leaks from pipe connections and noisy operation.",
+      "We install and remove geysers, replace flexible hoses and valves, and repair leaking connections. Every installation is checked for leaks and for correct operation before we leave.",
+    ],
+    tips: ["Switch the heater off if you notice a leak.", "Don’t ignore a dripping pressure relief valve.", "Have scaling checked if hot water has become slow or noisy.", "Make sure the isolation valve above the heater works."],
+  },
+};
+
+export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[] }> = {
+  "dubai-marina": {
+    blurb: "Dubai Marina is packed with high-rise apartments and towers, where a leak in one unit can quickly affect neighbours below.",
+    homes: "high-rise apartments and serviced residences",
+    issues: ["Leaking taps and flush tanks in older towers", "Blocked bathroom and balcony drains", "Water heater faults", "Hidden leaks causing ceiling damp below"],
+  },
+  "jumeirah-village-circle": {
+    blurb: "JVC is a busy mix of mid-rise apartment blocks and townhouses, popular with families and tenants.",
+    homes: "apartments, townhouses and villas",
+    issues: ["Slow kitchen and bathroom drains", "Shower and mixer leaks", "Jet spray replacements", "Pre-handover and move-in snagging jobs"],
+  },
+  "downtown-dubai": {
+    blurb: "Downtown Dubai’s towers and residences need careful, tidy work that respects building rules and neighbours.",
+    homes: "premium apartments and serviced residences",
+    issues: ["Mixer and tap installation", "Concealed leak detection", "Toilet and flush tank repairs", "Water heater servicing"],
+  },
+  "business-bay": {
+    blurb: "Business Bay combines residential towers and offices, so we handle both home and commercial plumbing calls.",
+    homes: "apartments, studios and offices",
+    issues: ["Office pantry sink and tap leaks", "Washroom blockages", "Apartment drain clearing", "Water heater installation"],
+  },
+  "palm-jumeirah": {
+    blurb: "On the Palm, salt-laden air and a mix of villas and apartments mean fittings can age faster than elsewhere.",
+    homes: "villas, townhouses and beachfront apartments",
+    issues: ["Corroded taps and fittings", "Outdoor and garden tap repairs", "Leak detection in larger villas", "Geyser and pipe replacement"],
+  },
+  "emirates-hills": {
+    blurb: "Emirates Hills’ large luxury villas often have multiple bathrooms and long pipe runs, where small leaks can go unnoticed.",
+    homes: "large luxury villas",
+    issues: ["Multi-bathroom leak checks", "Premium tap and mixer fitting", "Water heater service", "Drain clearing in villa lines"],
+  },
+  "arabian-ranches": {
+    blurb: "Arabian Ranches is a family villa community where busy households put steady demand on plumbing.",
+    homes: "family villas and townhouses",
+    issues: ["Garden and outdoor tap repairs", "Blocked kitchen sinks", "Toilet cistern repairs", "Geyser replacement"],
+  },
+  jumeirah: {
+    blurb: "Jumeirah has many established villas and low-rise buildings, where older pipework is a common cause of call-outs.",
+    homes: "older villas and low-rise apartments",
+    issues: ["Ageing pipe and fitting leaks", "Slow drains", "Tap and mixer replacement", "Hidden leak detection"],
+  },
+  "al-barsha": {
+    blurb: "Al Barsha offers a broad mix of apartments and villas close to major roads, making quick call-outs practical.",
+    homes: "apartments and villas",
+    issues: ["Dripping taps and mixers", "Blocked drains", "Shower head replacement", "Water heater faults"],
+  },
+  "dubai-hills-estate": {
+    blurb: "Dubai Hills Estate’s newer homes usually need installation and snagging work rather than major repairs.",
+    homes: "newer villas, townhouses and apartments",
+    issues: ["Move-in fitting installation", "Jet spray and shower fitting", "Minor leak snagging", "Water heater installation"],
+  },
+  "jumeirah-lake-towers": {
+    blurb: "JLT’s clusters of towers have lots of rental flats, where fast repairs between tenancies are common.",
+    homes: "tower apartments and offices",
+    issues: ["Between-tenancy plumbing checks", "Flush tank repairs", "Drain blockage removal", "Leak repair"],
+  },
+  mirdif: {
+    blurb: "Mirdif’s family villas and townhouses are used heavily, so regular small plumbing issues are common.",
+    homes: "family villas and townhouses",
+    issues: ["Blocked kitchen and bathroom drains", "Garden tap leaks", "Toilet repairs", "Geyser replacement"],
+  },
+};

@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { LegalPage } from "@/components/Legal";
+import { SITE } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Cookie Policy",
+  description: "How the Rapid Plumbers Dubai website uses cookies and similar technologies, and how you can control them.",
+  alternates: { canonical: "/cookie-policy" },
+};
+
+export default function Page() {
+  return (
+    <LegalPage
+      title="Cookie Policy"
+      crumb="Cookie Policy"
+      updated="12 October 2026"
+      intro={`This Cookie Policy explains how the ${SITE.name} website, operated by ${SITE.operator}, uses cookies and similar technologies, and how you can control them.`}
+      sections={[
+        { h: "What are cookies?", p: ["Cookies are small text files placed on your device when you visit a website. They help the site work properly, remember your preferences and understand how the site is used."] },
+        { h: "How we use cookies", p: ["We aim to keep cookie use to a minimum. Types of cookies that may be used on this website:"], ul: ["Strictly necessary cookies: needed for the website to load and function, for example to keep pages working and secure. These do not need your consent.", "Analytics cookies: if we enable analytics (such as Google Analytics), they collect anonymous information about how visitors use the site so we can improve it. These are used only where permitted and, where required, with your consent.", "Functionality cookies: remember simple choices you make, such as your preferences.", "Marketing cookies: if we use advertising tools in the future, they may be used to show relevant ads. We will update this policy and ask for consent first."] },
+        { h: "Third-party cookies", p: ["Some features may set cookies from other providers, such as analytics or embedded maps. Links such as the WhatsApp button take you to WhatsApp, which has its own cookie and privacy policies."] },
+        { h: "Managing cookies", p: ["You can control or delete cookies through your browser settings. Most browsers let you block all or some cookies, or delete existing ones. If you block strictly necessary cookies, parts of the website may not work as expected. Check your browser’s help pages for instructions:"], ul: ["Google Chrome", "Safari", "Mozilla Firefox", "Microsoft Edge"] },
+        { h: "Changes to this policy", p: ["We may update this policy when we change the cookies we use. The “Last updated” date shows the latest version."] },
+        { h: "Contact us", p: [`Questions about cookies? Contact us at ${SITE.email} or ${SITE.phone}. See also our Privacy Policy for how we handle personal information.`] },
+      ]}
+    />
+  );
+}

@@ -1,0 +1,202 @@
+import { IMG, SERVICE_IMG } from "./images";
+
+export type Service = {
+  slug: string;
+  name: string;
+  short: string;
+  intro: string;
+  includes: string[];
+  signs: string[];
+  faqs: [string, string][];
+  icon: "droplets" | "waves" | "flame" | "wrench" | "clock" | "siren" | "shower" | "toilet" | "spray";
+  photo: string;
+  image: string;
+  imageAlt: string;
+};
+
+const BASE: Omit<Service, "image" | "imageAlt">[] = [
+  {
+    slug: "emergency-plumber",
+    name: "Emergency Plumber",
+    short: "Burst pipes, overflows and major leaks fixed fast, 24/7.",
+    intro: "A burst pipe or overflowing toilet can’t wait. Our emergency plumbers across Dubai are on call around the clock to stop the damage and restore your water.",
+    includes: ["Burst pipe repair", "Overflowing toilets and tanks", "Major leak isolation", "No-water diagnosis", "Emergency drain clearing"],
+    signs: ["Water gushing from a pipe or ceiling", "Sewage backing up", "No water supply to the whole unit"],
+    faqs: [
+      ["How fast can you arrive?", "Call or WhatsApp and we’ll confirm an arrival time straight away."],
+      ["What should I do before the plumber arrives?", "Switch off the main water valve and the water heater, and move valuables away from the water."],
+    ],
+    icon: "siren",
+    photo: "hero",
+  },
+  {
+    slug: "hourly-plumber",
+    name: "Hourly Plumber",
+    short: "Book a plumber for 1–3 hours and fix several jobs in one visit.",
+    intro: "Have a list of small plumbing jobs? Book a plumber by the hour and get them all done in one visit.",
+    includes: ["Tap and mixer fixes", "Flush tank adjustments", "Minor leak repairs", "Fitting replacements", "General plumbing checks"],
+    signs: ["Several small issues at once", "Moving in or out of a rental", "Pre-handover snagging jobs"],
+    faqs: [
+      ["How does hourly booking work?", "Choose a time slot and our plumber works through your list. You pay for the time used plus any spare parts."],
+      ["Are spare parts charged separately?", "Yes, at market rates, and we confirm the price before fitting anything."],
+    ],
+    icon: "clock",
+    photo: "kitchen",
+  },
+  {
+    slug: "drain-blockage-removal",
+    name: "Drain Blockage Removal",
+    short: "Wash basin, bathroom and balcony drains cleared properly.",
+    intro: "Slow or blocked drains get worse with time. We clear wash basins, bathroom floor drains and balcony drains with professional tools.",
+    includes: ["Wash basin blockage removal", "Bathroom floor drain clearing", "Balcony drain clearing", "Kitchen sink blockage removal", "Odour source check"],
+    signs: ["Water draining slowly", "Gurgling pipes", "Bad smells from drains", "Standing water in the shower"],
+    faqs: [
+      ["How is professional drain cleaning different from DIY?", "Professionals use proper tools that remove the blockage rather than pushing it deeper or damaging pipes with chemicals."],
+      ["What can I try at home first?", "A plunger or hot water can help with light clogs. If water still won’t drain, book a plumber."],
+    ],
+    icon: "wrench",
+    photo: "drain",
+  },
+  {
+    slug: "leakage-repair",
+    name: "Leakage Repair",
+    short: "Taps, wash basins, showers and geyser pipes — leaks fixed for good.",
+    intro: "Small leaks waste water and damage walls and ceilings. We repair tap, wash basin, shower, hose and geyser pipe leaks quickly and neatly.",
+    includes: ["Tap leakage repair", "Wash basin leakage repair", "Shower leakage repair", "Geyser pipe leakage repair", "Jet spray and hand shower hose replacement"],
+    signs: ["Constant dripping", "Damp patches or peeling paint", "Unexpectedly high water bills"],
+    faqs: [
+      ["Do you supply spare parts?", "Yes, at market rates, or we can fit parts you’ve already bought."],
+      ["What if the leak comes back?", "Contact us soon after the visit and we’ll come back to put it right."],
+    ],
+    icon: "droplets",
+    photo: "bathroom",
+  },
+  {
+    slug: "leak-detection",
+    name: "Leak Detection",
+    short: "Find hidden leaks behind walls and floors without breaking things.",
+    intro: "Hidden leaks cause the costliest damage. Using non-invasive methods, we pinpoint where water is escaping so only the necessary area is repaired.",
+    includes: ["Hidden pipe leak location", "Wall and ceiling damp checks", "Pressure testing", "Repair recommendations"],
+    signs: ["Damp walls with no visible pipe", "Water meter running with taps off", "Mould or musty smell"],
+    faqs: [["Will you have to break walls?", "We locate the leak first so any opening is small and targeted."]],
+    icon: "waves",
+    photo: "bathroom",
+  },
+  {
+    slug: "tap-mixer-repair-installation",
+    name: "Tap & Mixer Repair / Installation",
+    short: "Repair or replace kitchen and bathroom taps and mixers.",
+    intro: "From dripping taps to complete mixer replacements, our plumbers fit and repair taps in kitchens, bathrooms and utility areas.",
+    includes: ["Tap and mixer repair", "New tap installation", "Cartridge and washer replacement", "Basin and sink mixer fitting"],
+    signs: ["Dripping or stiff tap", "Low pressure from one tap", "Loose or wobbly mixer"],
+    faqs: [["Can you fit a tap I bought myself?", "Yes — we install customer-supplied taps and mixers."]],
+    icon: "droplets",
+    photo: "kitchen",
+  },
+  {
+    slug: "shower-installation",
+    name: "Shower Head Installation",
+    short: "Round, rectangular and hand shower fitting and replacement.",
+    intro: "Upgrade your bathroom with a new shower head or hand shower. We fit and seal it correctly so it doesn’t leak.",
+    includes: ["Round shower head installation", "Rectangular shower head installation", "Hand shower and hose replacement", "Shower mixer check"],
+    signs: ["Weak or uneven spray", "Limescale-blocked shower head", "Leaking shower hose"],
+    faqs: [["How long does installation take?", "Most shower head installations take well under an hour."]],
+    icon: "shower",
+    photo: "bathroom",
+  },
+  {
+    slug: "toilet-repair",
+    name: "Toilet Repair & Installation",
+    short: "Flush tank repair, toilet seats and clogged toilets.",
+    intro: "A faulty flush or a clogged toilet is a daily headache. We repair flush tanks, replace seats and clear blockages.",
+    includes: ["Flush tank repair", "Toilet seat repair and replacement", "Clogged toilet clearing", "Fill valve replacement", "Toilet installation"],
+    signs: ["Constantly running cistern", "Weak flush", "Toilet keeps overflowing"],
+    faqs: [["My toilet is clogged — what should I do?", "Stop flushing and try a plunger. If it doesn’t clear, call us before it overflows."]],
+    icon: "toilet",
+    photo: "drain",
+  },
+  {
+    slug: "jet-spray-installation",
+    name: "Jet Spray (Shattaf) Installation",
+    short: "Install, repair or replace jet sprays and hoses.",
+    intro: "We install and repair jet sprays (shattaf) and replace worn hoses and valves so they work smoothly and don’t leak.",
+    includes: ["Jet spray installation", "Jet spray repair or replacement", "Hose replacement", "Angle valve replacement"],
+    signs: ["Leaking hose", "Spray won’t shut off", "Cracked head"],
+    faqs: [["Can you supply the jet spray?", "Yes, plastic and brass options are available; installation is charged separately."]],
+    icon: "spray",
+    photo: "heater",
+  },
+  {
+    slug: "water-heater-service",
+    name: "Water Heater (Geyser) Service",
+    short: "Geyser installation, removal and pipe leakage repair.",
+    intro: "No hot water or a leaking geyser? We install, uninstall and repair water heaters safely and test them before we leave.",
+    includes: ["Geyser installation", "Geyser removal", "Geyser pipe leakage repair", "Valve and connection replacement"],
+    signs: ["Water not heating", "Leak around the tank", "Strange noises from the heater"],
+    faqs: [["Do you remove the old geyser?", "Yes, we can uninstall your old unit when fitting the new one."]],
+    icon: "flame",
+    photo: "heater",
+  },
+  {
+    slug: "quick-fix-plumber",
+    name: "30-Minute Quick Fix Plumber",
+    short: "A short visit for one small job — a drip, a loose fitting, a quick check.",
+    intro: "Only one small thing needs fixing? Book a short 30-minute visit and get a plumber to sort it without paying for a long session.",
+    includes: ["Tap washer or cartridge swap", "Loose fitting tightening", "Flush tank adjustment", "Quick leak check", "Hose or valve replacement"],
+    signs: ["A single dripping tap", "A running toilet cistern", "A loose or wobbly fitting"],
+    faqs: [
+      ["What can be done in 30 minutes?", "Simple repairs such as a tap washer, a loose connection, a flush tank adjustment or a quick leak check."],
+      ["What if the job needs longer?", "Your plumber will tell you and you can extend the visit or switch to an hourly booking."],
+    ],
+    icon: "clock",
+    photo: "kitchen",
+  },
+  {
+    slug: "buy-jet-spray",
+    name: "Buy a Jet Spray (Shattaf)",
+    short: "Plastic and brass jet sprays supplied and ready to fit.",
+    intro: "Need a new jet spray? We can supply plastic or brass jet sprays, and our plumber can fit it during the same visit.",
+    includes: ["Plastic jet sprays", "Brass jet sprays", "Hose and holder sets", "Optional installation"],
+    signs: ["Your old jet spray is cracked or leaking", "The trigger sticks", "You want a more durable brass model"],
+    faqs: [
+      ["Is installation included?", "Installation is charged separately. Add it when you book and the plumber will fit it on the visit."],
+      ["Plastic or brass?", "Brass lasts longer and handles heavy use better; plastic is the budget option."],
+    ],
+    icon: "spray",
+    photo: "heater",
+  },
+];
+
+export const SERVICES: Service[] = BASE.map((s) => {
+  const m = IMG[SERVICE_IMG[s.slug].main];
+  return { ...s, image: m.src, imageAlt: m.alt };
+});
+
+export const AREAS = [
+  "Dubai Marina", "Jumeirah Village Circle", "Downtown Dubai", "Business Bay", "Palm Jumeirah",
+  "Emirates Hills", "Arabian Ranches", "Jumeirah", "Al Barsha", "Dubai Hills Estate",
+  "Jumeirah Lake Towers", "Mirdif",
+].map((name) => ({ name, slug: name.toLowerCase().replace(/ /g, "-") }));
+
+export const FAQS: [string, string][] = [
+  ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting and water heater service."],
+  ["Do you work 24/7?", "Yes. Call or WhatsApp us any time for emergencies anywhere in Dubai."],
+  ["How is pricing worked out?", "We quote before work begins. Labour and spare parts are explained separately, so there are no surprises."],
+  ["Do I pay for spare parts separately?", "Yes. Parts are charged at market rates and we confirm the cost with you before we fit anything."],
+  ["Is there a visit or inspection charge?", "If you decide not to go ahead after the plumber has inspected the problem, a call-out charge may apply. We tell you this when you book."],
+  ["Are your plumbers verified?", "Every plumber is background-checked and trained before joining our team."],
+  ["How fast can a plumber arrive?", "For emergencies we aim to be with you as quickly as possible. For standard jobs you choose an arrival window that suits you."],
+  ["Can I book the same plumber again?", "Yes. Mention the plumber’s name when you book and we’ll try to send them again."],
+  ["Can I reschedule or cancel a booking?", "Yes — message us ahead of your slot and we’ll move it."],
+  ["What if I have a problem with the work?", "Contact us as soon as possible after the visit and we’ll make it right."],
+  ["Which areas of Dubai do you cover?", "All major communities, including Dubai Marina, JVC, Downtown, Business Bay, Palm Jumeirah and Emirates Hills."],
+  ["How do I book?", "Tap Book Now to WhatsApp us, call us, or use the form on our contact page."],
+  ["What counts as a plumbing emergency?", "Burst pipes, overflowing toilets, sewage backing up, no water at all, or any leak you can’t stop. If in doubt, call us."],
+  ["What should I do while I wait for the plumber?", "Close the main water valve, switch off the water heater, move valuables away and take photos of any damage."],
+  ["My toilet is clogged — what should I do?", "Stop flushing, try a plunger and don’t add chemicals. If it doesn’t clear, call us before it overflows."],
+  ["How is professional drain cleaning different from DIY?", "Professionals use proper tools that remove the blockage instead of pushing it deeper, and avoid harsh chemicals that can damage pipes."],
+  ["Can you fit fittings I bought myself?", "Yes. We install customer-supplied taps, mixers, shower heads and jet sprays."],
+  ["Can I pay by card or cash?", "Yes — we’ll confirm accepted payment methods when you book."],
+  ["Do you work in villas, apartments and offices?", "Yes. We work in villas, apartments, offices and shops across Dubai."],
+  ["Do you offer discounts for repeat customers?", "Ask us about discounts for regular or multiple bookings."],
+];

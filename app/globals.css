@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fdfbf7;
+  --foreground: #12231f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand: #0b4d43;
+  --color-brand-dark: #073a33;
+  --color-brand-deep: #0a2f2a;
+  --color-accent: #1aa38a;
+  --color-sand: #fbeed5;
+  --color-ink: #1b2422;
+  --font-sans: var(--font-jakarta);
+  --font-script: var(--font-caveat);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Photo slots: drop a file in /public/images with the matching name.
+   Until then the gradient fallback shows. */
+.photo {
+  background-size: cover;
+  background-position: center;
+  background-color: #cfe3de;
+}
