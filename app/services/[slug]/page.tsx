@@ -19,10 +19,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
+  const title = `${s.name} in Dubai`;
+  const description = `${s.short} Licensed plumbers across Dubai, upfront pricing, 24/7 availability.`;
   return {
-    title: `${s.name} in Dubai`,
-    description: `${s.short} Licensed plumbers across Dubai, upfront pricing, 24/7 availability.`,
+    title,
+    description,
     alternates: { canonical: `/services/${s.slug}` },
+    openGraph: { title, description, url: `/services/${s.slug}`, images: [{ url: s.image, alt: s.imageAlt }] },
   };
 }
 
