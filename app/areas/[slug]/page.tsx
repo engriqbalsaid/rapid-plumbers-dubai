@@ -19,10 +19,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = AREAS.find((x) => x.slug === slug);
   if (!a) return {};
+  const title = `Plumber in ${a.name}, Dubai`;
+  const description = `Need a plumber in ${a.name}? Rapid Plumbers Dubai offers emergency call-outs, leak repair, drain unblocking and more. Licensed, insured, 24/7.`;
+  const photo = IMG[areaImages(a.slug, AREAS.indexOf(a))[0]];
   return {
-    title: `Plumber in ${a.name}, Dubai`,
-    description: `Need a plumber in ${a.name}? Rapid Plumbers Dubai offers emergency call-outs, leak repair, drain unblocking and more. Licensed, insured, 24/7.`,
+    title,
+    description,
     alternates: { canonical: `/areas/${a.slug}` },
+    openGraph: { title, description, url: `/areas/${a.slug}`, images: [{ url: photo.src, alt: photo.alt }] },
   };
 }
 
