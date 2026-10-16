@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { CheckCircle2, Lightbulb } from "lucide-react";
 import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, Faq, HowSteps, WhyUs, faqLd, Ld, wrap } from "@/components/PageParts";
-import { SERVICES, AREAS } from "@/lib/data";
+import { SERVICES } from "@/lib/data";
 import { IMG, SERVICE_IMG } from "@/lib/images";
 import { Gallery } from "@/components/Photo";
 import { ContactForm } from "@/components/ContactForm";
+import { AreaPills } from "@/components/AreaPills";
 import { SERVICE_EXTRA } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
@@ -77,10 +78,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <h2 className="mb-4 mt-10 text-2xl font-bold text-ink">Frequently asked questions</h2>
           <Faq items={faqs} />
           <h2 className="mt-10 text-2xl font-bold text-ink">Where we work</h2>
-          <p className="mt-3 text-ink/75">
-            We provide {s.name.toLowerCase()} across Dubai, including{" "}
-            {AREAS.map((a, i) => (<span key={a.slug}><Link href={`/areas/${a.slug}`} className="font-medium text-brand underline">{a.name}</Link>{i < AREAS.length - 1 ? ", " : "."}</span>))}
-          </p>
+          <p className="mt-3 text-ink/75">We provide {s.name.toLowerCase()} across Dubai. Choose your area:</p>
+          <div className="mt-4"><AreaPills /></div>
         </div>
         <aside className="space-y-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}

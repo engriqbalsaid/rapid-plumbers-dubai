@@ -5,6 +5,7 @@ import { CheckCircle2 } from "lucide-react";
 import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, Faq, HowSteps, WhyUs, faqLd, Ld, wrap } from "@/components/PageParts";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { AreaPills } from "@/components/AreaPills";
 import { SERVICES, AREAS } from "@/lib/data";
 import { IMG, areaImages } from "@/lib/images";
 import { Gallery } from "@/components/Photo";
@@ -78,9 +79,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <h2 className="mb-4 mt-12 text-2xl font-bold text-ink">Questions about plumbers in {a.name}</h2>
         <div className="max-w-3xl"><Faq items={faqs} /></div>
         <h2 className="mt-12 text-2xl font-bold text-ink">Nearby areas we cover</h2>
-        <p className="mt-3 text-ink/75">
-          {AREAS.filter((o) => o.slug !== a.slug).map((o, i, arr) => (<span key={o.slug}><Link href={`/areas/${o.slug}`} className="font-medium text-brand underline">{o.name}</Link>{i < arr.length - 1 ? ", " : "."}</span>))}
-        </p>
+        <div className="mt-5"><AreaPills exclude={a.slug} /></div>
       </section>
       <HowSteps />
       <WhyUs />
