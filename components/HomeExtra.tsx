@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { IMG, HOME_GALLERY } from "@/lib/images";
 import { Gallery } from "./Photo";
-import { AREAS, FAQS } from "@/lib/data";
+import { FAQS } from "@/lib/data";
 import { Faq, faqLd, Ld, wrap } from "./PageParts";
+import { AreaPills } from "./AreaPills";
 
 export function HomeAreas() {
   return (
@@ -12,13 +12,7 @@ export function HomeAreas() {
       <p className="text-center text-xs font-semibold tracking-wide text-accent">AREAS WE SERVE</p>
       <h2 className="mt-2 text-center text-3xl font-bold text-ink">Plumbers in Your Part of Dubai</h2>
       <p className="mx-auto mt-3 max-w-2xl text-center text-ink/65">From high-rise apartments in the Marina to family villas in Mirdif, our plumbers cover every major community.</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        {AREAS.map((a) => (
-          <Link key={a.slug} href={`/areas/${a.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-ink hover:border-brand hover:text-brand">
-            <MapPin size={14} className="text-accent" /> {a.name}
-          </Link>
-        ))}
-      </div>
+      <div className="mt-8"><AreaPills align="center" /></div>
     </section>
   );
 }
