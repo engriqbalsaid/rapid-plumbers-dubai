@@ -17,7 +17,11 @@ export function LeadClickTracker() {
       const href = link?.getAttribute("href") ?? "";
       const name = href.startsWith("tel:") ? "phone_click" : href.includes("wa.me/") ? "whatsapp_click" : null;
       if (!name) return;
-      window.gtag?.("event", name, { link_url: href, page_path: window.location.pathname });
+      window.gtag?.("event", name, {
+        link_url: href,
+        page_path: window.location.pathname,
+        button_location: link?.getAttribute("data-track") ?? "link",
+      });
     }
     document.addEventListener("click", handleClick);
     return () => document.removeEventListener("click", handleClick);
