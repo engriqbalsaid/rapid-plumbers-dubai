@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { CheckCircle2, Loader2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { SERVICES, AREAS } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
@@ -57,7 +58,7 @@ export function ContactForm({ service, heading = "Request a plumber" }: { servic
         <p className="mt-2 text-sm text-ink/70">Thank you, {f.name}. Our team will contact you shortly on {phone}. For an emergency, please call us now.</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <a href={SITE.phoneHref} className="rounded-md bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-dark">Call {SITE.phone}</a>
-          <a href={SITE.whatsapp} className="inline-flex items-center gap-2 rounded-md border border-black/10 px-5 py-2.5 text-sm font-semibold text-ink hover:border-brand"><MessageCircle size={16} /> WhatsApp</a>
+          <a href={SITE.whatsapp} className="inline-flex items-center gap-2 rounded-md border border-black/10 px-5 py-2.5 text-sm font-semibold text-ink hover:border-brand"><WhatsAppIcon size={16} /> WhatsApp</a>
         </div>
       </div>
     );

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Phone, Mail, MapPin, Clock, MessageCircle, Building2 } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Building2 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, Faq, HowSteps, wrap } from "@/components/PageParts";
 import { ContactForm } from "@/components/ContactForm";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function Page() {
   const rows = [
     [Phone, "Call", SITE.phone, SITE.phoneHref],
-    [MessageCircle, "WhatsApp", "Chat with us", SITE.whatsapp],
+    [WhatsAppIcon, "WhatsApp", "Chat with us", SITE.whatsapp],
     [Mail, "Email", SITE.email, `mailto:${SITE.email}`],
     [MapPin, "Office", SITE.address, undefined],
     [Clock, "Hours", SITE.hours, undefined],

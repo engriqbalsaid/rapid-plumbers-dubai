@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Phone, MessageCircle, BadgeCheck } from "lucide-react";
+import { Phone, BadgeCheck } from "lucide-react";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { STEPS, WHY } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
@@ -31,7 +32,7 @@ export function BookBand({ heading = "Need a plumber in Dubai?" }: { heading?: s
           <p className="mt-1 text-ink/70">Licensed plumbers, upfront pricing, available 24/7.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <a href={SITE.whatsapp} className="inline-flex items-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"><MessageCircle size={16} /> WhatsApp Us</a>
+          <a href={SITE.whatsapp} className="inline-flex items-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"><WhatsAppIcon size={16} /> WhatsApp Us</a>
           <a href={SITE.phoneHref} className="inline-flex items-center gap-2 rounded-md border border-black/10 bg-white px-6 py-3 text-sm font-semibold text-ink hover:border-brand"><Phone size={16} /> {SITE.phone}</a>
         </div>
       </div>
