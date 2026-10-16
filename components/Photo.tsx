@@ -11,7 +11,8 @@ export function Photo({ src, alt, className = "", priority = false, children }: 
 
 export function Gallery({ items, cols = "sm:grid-cols-3", suffix = "" }: { items: { src: string; alt: string }[]; cols?: string; suffix?: string }) {
   return (
-    <div className={`grid grid-cols-2 gap-3 ${cols}`}>
+    // Three images would leave a lonely one on its own row in 2 columns, so stack them 1-up on phones.
+    <div className={`grid gap-3 ${items.length === 3 ? "grid-cols-1" : "grid-cols-2"} ${cols}`}>
       {items.map((i) => (
         <figure key={i.src} className="overflow-hidden rounded-xl border border-black/5 bg-white shadow-sm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
