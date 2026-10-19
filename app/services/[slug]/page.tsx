@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
   const title = `${s.name} in Dubai`;
-  const description = `${s.short} Licensed plumbers across Dubai, upfront pricing, 24/7 availability.`;
+  const description = s.seoDescription ?? `${s.short} Licensed plumbers across Dubai, upfront pricing, 24/7 availability.`;
   return {
     title,
     description,
@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <Shell>
       <Ld data={ld} />
       <Ld data={faqLd(faqs)} />
-      <PageHero title={`${s.name} in Dubai`} sub={s.short} crumbs={[["Services", "/services"], [s.name]]} />
+      <PageHero title={`${s.name} in Dubai`} sub={s.short} crumbs={[["Services", "/services"], [s.name]]} badges={s.badges} />
       <section className={`${wrap} grid items-start gap-12 py-12 lg:grid-cols-[1.4fr_1fr]`}>
         <div>
           <p className="text-lg text-ink/75">{s.intro}</p>
@@ -63,6 +63,31 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {s.includes.map((i) => (<li key={i} className="flex items-center gap-2 text-sm font-medium text-ink/80"><CheckCircle2 size={18} className="shrink-0 text-accent" /> {i}</li>))}
           </ul>
+          {x?.sections?.map((sec) => (
+            <div key={sec.heading}>
+              <h2 className="mt-10 text-2xl font-bold text-ink">{sec.heading}</h2>
+              {sec.body && <p className="mt-3 text-ink/70">{sec.body}</p>}
+              {sec.items && (
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {sec.items.map((i) => (<li key={i} className="flex items-center gap-2 text-sm font-medium text-ink/80"><CheckCircle2 size={18} className="shrink-0 text-accent" /> {i}</li>))}
+                </ul>
+              )}
+            </div>
+          ))}
+          {x?.table && (
+            <>
+              <h2 className="mt-10 text-2xl font-bold text-ink">{x.table.heading}</h2>
+              {x.table.intro && <p className="mt-3 text-ink/70">{x.table.intro}</p>}
+              <div className="mt-4 overflow-x-auto rounded-xl border border-black/10">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-sand text-ink"><tr>{x.table.cols.map((c) => <th key={c} className="px-4 py-3 font-semibold">{c}</th>)}</tr></thead>
+                  <tbody className="divide-y divide-black/10 bg-white text-ink/75">
+                    {x.table.rows.map(([a, b]) => (<tr key={a}><td className="px-4 py-3">{a}</td><td className="px-4 py-3 font-medium text-ink">{b}</td></tr>))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
           <h2 className="mt-10 text-2xl font-bold text-ink">When to call us</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 text-ink/75">{s.signs.map((i) => <li key={i}>{i}</li>)}</ul>
           {x && (
@@ -72,7 +97,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           )}
           <h2 className="mt-10 text-2xl font-bold text-ink">How pricing works</h2>
-          <p className="mt-3 text-ink/70">We believe in clear pricing. Your plumber explains the labour involved and any spare parts needed before starting. Parts are charged at market rates, and if you prefer, we can fit parts you’ve already bought. Ask when you book and we’ll walk you through what to expect.</p>
+          <p className="mt-3 text-ink/70">{x?.pricing ?? "We believe in clear pricing. Your plumber explains the labour involved and any spare parts needed before starting. Parts are charged at market rates, and if you prefer, we can fit parts you’ve already bought. Ask when you book and we’ll walk you through what to expect."}</p>
           <h2 className="mt-10 text-2xl font-bold text-ink">{s.name} in action</h2>
           <div className="mt-4"><Gallery items={SERVICE_IMG[s.slug].extra.map((k) => IMG[k])} suffix=" in Dubai" /></div>
           <h2 className="mb-4 mt-10 text-2xl font-bold text-ink">Frequently asked questions</h2>

@@ -74,7 +74,7 @@ export function ContactForm({ service, heading = "Request a plumber" }: { servic
           <select aria-label="Country code" className="w-[7.5rem] shrink-0 rounded-md border border-black/10 bg-white px-2 py-2.5 text-sm" value={f.code} onChange={set("code")}>
             {CODES.map(([c, n]) => <option key={n} value={c}>{c} {n}</option>)}
           </select>
-          <input id="cf-number" required type="tel" inputMode="tel" minLength={6} maxLength={15} pattern="[0-9 \-]{6,15}" title="Enter your number without the country code" className="w-full min-w-0 rounded-md border border-black/10 bg-white px-3 py-2.5 text-sm" value={f.number} onChange={set("number")} autoComplete="tel-national" placeholder="52 440 9422" />
+          <input id="cf-number" required type="tel" inputMode="tel" minLength={6} maxLength={15} pattern="[0-9 \-]{6,15}" title="Enter your number without the country code" className="w-full min-w-0 rounded-md border border-black/10 bg-white px-3 py-2.5 text-sm" value={f.number} onChange={set("number")} autoComplete="tel-national" placeholder="52 827 7836" />
         </div>
       </div>
       <label className="block text-sm font-medium text-ink/80">Service<select className={field} value={f.service} onChange={set("service")}>{SERVICES.map((s) => <option key={s.slug}>{s.name}</option>)}</select></label>

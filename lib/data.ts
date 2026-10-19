@@ -8,6 +8,8 @@ export type Service = {
   includes: string[];
   signs: string[];
   faqs: [string, string][];
+  seoDescription?: string; // overrides the generated meta description
+  badges?: string[]; // short selling points shown in the page hero
   icon: "droplets" | "waves" | "flame" | "wrench" | "clock" | "siren" | "shower" | "toilet" | "spray";
   photo: string;
   image: string;
@@ -127,13 +129,58 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     photo: "heater",
   },
   {
+    slug: "water-heater-installation",
+    name: "Water Heater Installation",
+    short: "New and replacement water heaters fitted the same day, all brands including Ariston.",
+    intro: "Moving in, upgrading or replacing a geyser that has given up? Our plumbers install electric storage and instant water heaters across Dubai, often on the same day you call. We fit all brands, including Ariston, remove the old unit and test everything before we leave.",
+    seoDescription: "Water heater installation in Dubai: same-day fitting of storage and instant geysers, all brands incl. Ariston, old unit removed. Call +971 52 827 7836.",
+    badges: ["Same-day installation", "All brands incl. Ariston", "Old unit removed", "Leak-tested before we leave"],
+    includes: [
+      "Wall mounting on a secure bracket",
+      "New flexible hoses and connections",
+      "Isolation and pressure relief valves checked or replaced",
+      "Connection to your existing electrical isolator",
+      "Leak test and hot-water test",
+      "Old water heater removal",
+    ],
+    signs: [
+      "Your old geyser is leaking, rusting or no longer heating",
+      "You are moving into a home without a working heater",
+      "You want a larger tank for a bigger family",
+      "You are switching to an instant (tankless) heater",
+    ],
+    faqs: [
+      ["How long does water heater installation take?", "Most installations take one to two hours, including removing the old unit and testing the new one."],
+      ["Do you install the same day?", "In most areas, yes. Call or WhatsApp in the morning and we will usually fit your heater the same day."],
+      ["Which brands do you install?", "All brands, including Ariston. If you have already bought a heater, we will install it."],
+      ["Can you supply the water heater?", "Yes. Tell us the size and type you want and we will confirm the price of the unit before we bring it."],
+      ["Do you remove and dispose of the old geyser?", "Yes. When we replace a heater we disconnect and take away the old unit."],
+      ["Is there a visit charge?", "There is an AED 100 visit charge, which is adjusted in your final bill when you go ahead with the work."],
+    ],
+    icon: "flame",
+    photo: "heater",
+  },
+  {
     slug: "water-heater-service",
-    name: "Water Heater (Geyser) Service",
-    short: "Geyser installation, removal and pipe leakage repair.",
-    intro: "No hot water or a leaking geyser? We install, uninstall and repair water heaters safely and test them before we leave.",
-    includes: ["Geyser installation", "Geyser removal", "Geyser pipe leakage repair", "Valve and connection replacement"],
-    signs: ["Water not heating", "Leak around the tank", "Strange noises from the heater"],
-    faqs: [["Do you remove the old geyser?", "Yes, we can uninstall your old unit when fitting the new one."]],
+    name: "Water Heater Repair & Service",
+    short: "No hot water, leaks or tripping? Water heater and Ariston geyser repair across Dubai.",
+    intro: "No hot water or a leaking geyser? We repair and service water heaters of all brands, including Ariston, and test them before we leave.",
+    seoDescription: "Water heater repair in Dubai: no hot water, leaks, tripping and Ariston geyser service. All brands, same-day visits. Call +971 52 827 7836.",
+    badges: ["Same-day visits", "All brands incl. Ariston", "Tested before we leave"],
+    includes: [
+      "No hot water diagnosis",
+      "Heating element replacement",
+      "Thermostat replacement",
+      "Pressure relief valve replacement",
+      "Pipe and connection leak repair",
+      "Descaling and servicing",
+    ],
+    signs: ["Water not heating or heating slowly", "Leak around the tank or pipes", "Heater tripping the breaker", "Strange noises from the heater"],
+    faqs: [
+      ["Do you repair Ariston water heaters?", "Yes. We repair and service Ariston water heaters as well as all other brands."],
+      ["Is it worth repairing or should I replace it?", "If the tank itself is leaking or rusted, replacement is usually better. Element, thermostat and valve faults are normally worth repairing."],
+      ["Is there a visit charge?", "There is an AED 100 visit charge, which is adjusted in your final bill when you go ahead with the repair."],
+    ],
     icon: "flame",
     photo: "heater",
   },
@@ -179,7 +226,7 @@ export const AREAS = [
 ].map((name) => ({ name, slug: name.toLowerCase().replace(/ /g, "-") }));
 
 export const FAQS: [string, string][] = [
-  ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting and water heater service."],
+  ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting, and water heater installation and repair."],
   ["Do you work 24/7?", "Yes. Call or WhatsApp us any time for emergencies anywhere in Dubai."],
   ["How is pricing worked out?", "We quote before work begins. Labour and spare parts are explained separately, so there are no surprises."],
   ["Do I pay for spare parts separately?", "Yes. Parts are charged at market rates and we confirm the cost with you before we fit anything."],

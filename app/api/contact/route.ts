@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   const details = str(body.details, 2000);
 
   if (!name) return Response.json({ error: "Please enter your name." }, { status: 400 });
-  // Phone must include a country code, e.g. "+971 52 440 9422".
+  // Phone must include a country code, e.g. "+971 52 827 7836".
   const digits = phone.replace(/\D/g, "");
   if (!/^\+/.test(phone) || digits.length < 8 || digits.length > 15) {
     return Response.json({ error: "Please enter a valid phone number with country code." }, { status: 400 });

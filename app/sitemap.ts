@@ -6,7 +6,7 @@ import { IMG, SERVICE_IMG, HOME_GALLERY, areaImages, type ImgKey } from "@/lib/i
 // Image sitemap entries (absolute URLs) so the work photos can rank in Google Images.
 const imgs = (keys: ImgKey[]) => [...new Set(keys)].map((k) => `${SITE.url}${IMG[k].src}`);
 
-const LAST_UPDATED = new Date("2026-10-13");
+const LAST_UPDATED = new Date("2026-10-19");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (
