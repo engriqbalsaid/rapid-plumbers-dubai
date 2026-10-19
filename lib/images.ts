@@ -43,6 +43,7 @@ export const SERVICE_IMG: Record<string, { main: ImgKey; extra: ImgKey[] }> = {
   "toilet-repair": { main: "toiletCistern", extra: ["jetSpray", "basinMixer"] },
   "jet-spray-installation": { main: "jetSpray", extra: ["handShower", "toiletCistern"] },
   "buy-jet-spray": { main: "handShower", extra: ["jetSpray", "rainShower"] },
+  "water-heater-installation": { main: "waterHeater", extra: ["supplyPipes", "underSinkLeak"] },
   "water-heater-service": { main: "waterHeater", extra: ["supplyPipes", "waterFilter", "washingMachine"] },
 };
 

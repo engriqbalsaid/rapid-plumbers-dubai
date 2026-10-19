@@ -1,12 +1,12 @@
 // TODO: replace the placeholder email and address with the real ones.
-const WA_NUMBER = "971524409422";
+const WA_NUMBER = "971528277836";
 // Pre-filled text when a visitor taps a WhatsApp button.
 const WA_MESSAGE = "Hello Rapid Plumbers Dubai, I need a plumber.\n\nService needed:\nArea / building:\nProblem:";
 
 export const SITE = {
   name: "Rapid Plumbers Dubai",
   url: "https://rapidplumbersdubai.com",
-  phone: "+971 52 440 9422",
+  phone: "+971 52 827 7836",
   phoneHref: `tel:+${WA_NUMBER}`,
   whatsappBase: `https://wa.me/${WA_NUMBER}`,
   whatsapp: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`,

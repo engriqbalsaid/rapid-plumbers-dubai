@@ -14,7 +14,70 @@ export const WHY: [string, string][] = [
   ["Fair market-rate parts", "Genuine spare parts at market rates, or we fit parts you have already bought."],
 ];
 
-export const SERVICE_EXTRA: Record<string, { details: string[]; tips: string[] }> = {
+export type ServiceExtra = {
+  details: string[];
+  tips: string[];
+  sections?: { heading: string; body?: string; items?: string[] }[];
+  table?: { heading: string; intro?: string; cols: [string, string]; rows: [string, string][]; note?: string };
+  pricing?: string; // replaces the generic "How pricing works" text
+};
+
+const WATER_HEATER_PRICING =
+  "There is an AED 100 visit charge, which is adjusted in your final bill when you go ahead with the work. After checking the job, your plumber confirms the labour and any parts before starting, so you know the total up front. Parts are charged at market rates, and we can fit a heater or parts you have already bought.";
+
+export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
+  "water-heater-installation": {
+    details: [
+      "A new water heater needs to be fitted properly to be safe and last. We mount it securely, fit new hoses and valves where needed, connect it to your existing electrical supply and run it until the water is hot, checking every joint for leaks.",
+      "For replacements, we drain and disconnect the old geyser, check the pipework and valves it was connected to, and take the old unit away when the new one is working.",
+    ],
+    sections: [
+      {
+        heading: "Water heaters we install",
+        items: [
+          "Electric storage water heaters (geysers) from 30 to 100 litres",
+          "Instant / tankless water heaters for kitchens and bathrooms",
+          "Vertical and horizontal wall-mounted units",
+          "All brands, including Ariston",
+        ],
+      },
+      {
+        heading: "Water heater replacement",
+        body: "If your geyser is leaking from the tank, rusting or no longer heating, replacing it is usually the better option. We remove the old unit, fit the new one in the same visit and make sure the valves and connections are in good condition, so you are not left without hot water.",
+      },
+    ],
+    table: {
+      heading: "Which size water heater do I need?",
+      intro: "A rough guide for one bathroom. We can advise on the right size when you book.",
+      cols: ["Household", "Suggested tank size"],
+      rows: [
+        ["1–2 people or a studio", "30–50 litres"],
+        ["3–4 people or a 2-bedroom apartment", "50–80 litres"],
+        ["5 or more people, or a villa bathroom", "80–100 litres"],
+      ],
+    },
+    tips: [
+      "Switch off the old heater and close its isolation valve before the plumber arrives.",
+      "Measure the space if you are changing to a larger tank.",
+      "Keep the pressure relief valve outlet clear and connected to a drain.",
+      "Have the tank descaled every year or two to keep it efficient.",
+    ],
+    pricing: WATER_HEATER_PRICING,
+  },
+  "water-heater-service": {
+    details: [
+      "Water heaters work hard in Dubai homes, and hard water scales the element and tank. Common faults include no hot water, slow heating, leaks from pipe connections and noisy operation.",
+      "We diagnose the fault, replace elements, thermostats and valves, and repair leaking connections. Every repair is checked for leaks and correct operation before we leave.",
+    ],
+    sections: [
+      {
+        heading: "Ariston water heater repair and service",
+        body: "Ariston is one of the most common water heater brands in Dubai. We repair and service Ariston storage and instant heaters, including element and thermostat replacement, safety valve replacement, leak repair and descaling.",
+      },
+    ],
+    tips: ["Switch the heater off if you notice a leak.", "Don’t ignore a dripping pressure relief valve.", "Have scaling checked if hot water has become slow or noisy.", "Make sure the isolation valve above the heater works."],
+    pricing: WATER_HEATER_PRICING,
+  },
   "quick-fix-plumber": {
     details: [
       "Not every plumbing problem needs a long visit. A dripping tap, a loose connection or a cistern that won’t stop running can often be sorted in half an hour.",
@@ -91,13 +154,6 @@ export const SERVICE_EXTRA: Record<string, { details: string[]; tips: string[] }
       "We replace hoses and heads, fit new angle valves where needed, and install new jet sprays with a secure holder. Brass options last longer in the harsh bathroom environment.",
     ],
     tips: ["Close the angle valve when you’re away for long periods.", "Replace the hose at the first sign of bulging or cracks.", "Choose brass or chrome-plated brass for durability.", "Don’t overtighten plastic fittings."],
-  },
-  "water-heater-service": {
-    details: [
-      "Water heaters work hard in Dubai homes, and hard water scales the element and tank. Common faults include no hot water, slow heating, leaks from pipe connections and noisy operation.",
-      "We install and remove geysers, replace flexible hoses and valves, and repair leaking connections. Every installation is checked for leaks and for correct operation before we leave.",
-    ],
-    tips: ["Switch the heater off if you notice a leak.", "Don’t ignore a dripping pressure relief valve.", "Have scaling checked if hot water has become slow or noisy.", "Make sure the isolation valve above the heater works."],
   },
 };
 

@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 export const wrap = "mx-auto max-w-7xl px-5";
 
-export function PageHero({ title, sub, crumbs }: { title: string; sub?: string; crumbs: [string, string?][] }) {
+export function PageHero({ title, sub, crumbs, badges }: { title: string; sub?: string; crumbs: [string, string?][]; badges?: string[] }) {
   return (
     <section className="bg-brand-deep text-white">
       <div className={`${wrap} py-12 lg:py-12`}>
@@ -18,6 +18,17 @@ export function PageHero({ title, sub, crumbs }: { title: string; sub?: string; 
         </nav>
         <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">{title}</h1>
         {sub && <p className="mt-4 max-w-2xl text-lg text-white/75">{sub}</p>}
+        {badges && (
+          <>
+            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-white/90">
+              {badges.map((b) => (<li key={b} className="flex items-center gap-2"><BadgeCheck size={18} className="shrink-0 text-accent" /> {b}</li>))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={SITE.phoneHref} className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-ink hover:bg-white/90"><Phone size={16} /> Call {SITE.phone}</a>
+              <a href={SITE.whatsapp} className="inline-flex items-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"><WhatsAppIcon size={16} /> WhatsApp Us</a>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
