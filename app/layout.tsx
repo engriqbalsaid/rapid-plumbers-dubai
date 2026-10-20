@@ -6,6 +6,20 @@ import { SITE } from "@/lib/site";
 import { IMG } from "@/lib/images";
 import { LeadClickTracker } from "@/components/LeadClickTracker";
 
+// Business details for every page (services, areas, about, contact, legal).
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  name: SITE.name,
+  url: SITE.url,
+  telephone: SITE.phone,
+  email: SITE.email,
+  areaServed: "Dubai",
+  parentOrganization: { "@type": "Organization", name: SITE.operator, url: SITE.operatorUrl },
+  openingHours: "Mo-Su 00:00-23:59",
+  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+};
+
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["500", "700"] });
 
@@ -16,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Rapid Plumbers Dubai",
   },
   description:
-    "Fast, licensed and insured plumbers across Dubai. Leak detection, drain unblocking, water heaters, bathroom fittings and 24/7 emergency call-outs. Upfront pricing, no hidden fees.",
+    "Fast, licensed plumbers across Dubai: leak detection, drain unblocking, water heaters, bathroom fittings and 24/7 emergency call-outs with upfront pricing.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -36,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${jakarta.variable} ${caveat.variable} antialiased`}>
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
         {children}
         <LeadClickTracker />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
