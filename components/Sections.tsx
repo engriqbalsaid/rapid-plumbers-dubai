@@ -281,15 +281,15 @@ export function Footer() {
           <p className="mt-4 max-w-xs text-sm text-white/60">Your trusted plumbing partner in Dubai. We make your home safe, dry and stress-free. Operated by <a href={SITE.operatorUrl} target="_blank" rel="noopener" className="underline hover:text-white">{SITE.operator}</a>.</p>
         </div>
         <div>
-          <h4 className="mb-3 text-sm font-bold">Quick Links</h4>
+          <h3 className="mb-3 text-sm font-bold">Quick Links</h3>
           <ul className={col}>{["Home|/", "Services|/services", "Areas We Serve|/areas", "About Us|/about", "FAQ|/faq", "Contact|/contact"].map((x) => { const [l, h] = x.split("|"); return <li key={h}><Link href={h} className="hover:text-white">{l}</Link></li>; })}</ul>
         </div>
         <div>
-          <h4 className="mb-3 text-sm font-bold">Services</h4>
+          <h3 className="mb-3 text-sm font-bold">Services</h3>
           <ul className={col}>{SERVICES.slice(0, 6).map((sv) => <li key={sv.slug}><Link href={`/services/${sv.slug}`} className="hover:text-white">{sv.name}</Link></li>)}</ul>
         </div>
         <div>
-          <h4 className="mb-3 text-sm font-bold">Contact Us</h4>
+          <h3 className="mb-3 text-sm font-bold">Contact Us</h3>
           <ul className={col}>
             <li className="flex gap-2"><Phone size={15} className="mt-0.5" /> {SITE.phone}</li>
             <li className="flex gap-2"><Mail size={15} className="mt-0.5" /> {SITE.email}</li>
