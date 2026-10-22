@@ -45,6 +45,7 @@ export const SERVICE_IMG: Record<string, { main: ImgKey; extra: ImgKey[] }> = {
   "buy-jet-spray": { main: "handShower", extra: ["jetSpray", "rainShower"] },
   "water-heater-installation": { main: "waterHeater", extra: ["supplyPipes", "underSinkLeak"] },
   "water-heater-service": { main: "waterHeater", extra: ["supplyPipes", "waterFilter", "washingMachine"] },
+  "water-pump-repair": { main: "sumpPump", extra: ["poolPump", "supplyPipes"] },
 };
 
 // Photos for area pages (outdoor/villa jobs for villa communities).

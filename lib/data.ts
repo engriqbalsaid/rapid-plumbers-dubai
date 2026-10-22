@@ -185,6 +185,22 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     photo: "heater",
   },
   {
+    slug: "water-pump-repair",
+    name: "Water Pump Repair",
+    short: "Booster and transfer pumps repaired or replaced when the water pressure drops.",
+    intro: "In most Dubai villas a pump moves water from the tank to the taps, so when it fails the pressure drops or the water stops. Our plumbers repair and replace booster and transfer pumps, and check the pressure switch, valves and pipework around them.",
+    includes: ["Water pump fault diagnosis", "Booster pump repair and replacement", "Transfer pump repair and replacement", "Pressure switch and pressure tank checks", "Leaking pump connections and valves", "New pump installation"],
+    signs: ["Low or no water pressure", "Pump running non-stop or switching on and off", "Pump humming but not pumping", "Water leaking around the pump"],
+    faqs: [
+      ["Why does my water pump keep switching on and off?", "This is often caused by a faulty pressure switch, a pressure tank that has lost its air charge, or a leak somewhere in the system. Our plumber checks each of these to find the cause."],
+      ["Should I repair or replace my water pump?", "Many faults, such as a failed switch or capacitor, or a leaking seal, can be repaired. If the motor itself has failed or the pump is old and corroded, replacing it is usually the better option. We tell you which before any work starts."],
+      ["Can you install a pump I have already bought?", "Yes. We can fit a customer-supplied pump and connect it to your existing pipework, or advise on a suitable replacement."],
+    ],
+    seoDescription: "Water pump repair in Dubai: low pressure, a pump that cycles on and off or won't start. Booster and transfer pumps repaired or replaced. Call +971 52 827 7836.",
+    icon: "waves",
+    photo: "sumpPump",
+  },
+  {
     slug: "quick-fix-plumber",
     name: "30-Minute Quick Fix Plumber",
     short: "A short visit for one small job — a drip, a loose fitting, a quick check.",
@@ -226,7 +242,7 @@ export const AREAS = [
 ].map((name) => ({ name, slug: name.toLowerCase().replace(/ /g, "-") }));
 
 export const FAQS: [string, string][] = [
-  ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting, and water heater installation and repair."],
+  ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting, water heater installation and repair, and water pump repair."],
   ["Do you work 24/7?", "Yes. Call or WhatsApp us any time for emergencies anywhere in Dubai."],
   ["How is pricing worked out?", "We quote before work begins. Labour and spare parts are explained separately, so there are no surprises."],
   ["Do I pay for spare parts separately?", "Yes. Parts are charged at market rates and we confirm the cost with you before we fit anything."],
