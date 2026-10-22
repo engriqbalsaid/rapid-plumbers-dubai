@@ -78,6 +78,34 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     tips: ["Switch the heater off if you notice a leak.", "Don’t ignore a dripping pressure relief valve.", "Have scaling checked if hot water has become slow or noisy.", "Make sure the isolation valve above the heater works."],
     pricing: WATER_HEATER_PRICING,
   },
+  "water-pump-repair": {
+    details: [
+      "Villas and many low-rise buildings in Dubai store water in a tank and use a pump to push it to the taps. When the pump, its pressure switch or the pipework around it fails, the result is weak showers, taps that sputter or no water at all.",
+      "Our plumber checks the pump, the pressure switch, any pressure tank, the valves and the connections before deciding on a repair. If the pump needs replacing, we fit the new one, connect it and run the system until the pressure is steady and every joint is dry.",
+    ],
+    sections: [
+      {
+        heading: "Common water pump problems",
+        items: [
+          "Pump runs but there is little or no water: often an air lock, a closed valve or a blocked inlet",
+          "Pump switches on and off rapidly: usually the pressure switch or a pressure tank that has lost its air charge",
+          "Pump hums but doesn't start: often a failed capacitor or a seized motor",
+          "Water around the pump: a leaking seal, union or valve",
+          "Pump runs non-stop: a leak somewhere in the system or a faulty pressure switch",
+        ],
+      },
+      {
+        heading: "Low pressure is not always the pump",
+        body: "Sediment from a dirty water tank, scaled-up aerators and shower heads, or a partly closed valve can all look like a pump problem. We check these too, so you don't pay for a new pump you didn't need.",
+      },
+    ],
+    tips: [
+      "If the pump is running dry or overheating, switch it off at the isolator.",
+      "Note when the problem happens: all taps, upstairs only, or only when two taps are open.",
+      "Check that the tank has water in it before booking.",
+      "Keep the area around the pump dry and clear so the plumber can reach it.",
+    ],
+  },
   "quick-fix-plumber": {
     details: [
       "Not every plumbing problem needs a long visit. A dripping tap, a loose connection or a cistern that won’t stop running can often be sorted in half an hour.",
