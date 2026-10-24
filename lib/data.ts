@@ -130,10 +130,10 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
   },
   {
     slug: "water-heater-installation",
-    name: "Water Heater Installation",
-    short: "New and replacement water heaters fitted the same day, all brands including Ariston.",
-    intro: "Moving in, upgrading or replacing a geyser that has given up? Our plumbers install electric storage and instant water heaters across Dubai, often on the same day you call. We fit all brands, including Ariston, remove the old unit and test everything before we leave.",
-    seoDescription: "Water heater installation in Dubai: same-day fitting of storage and instant geysers, all brands incl. Ariston, old unit removed. Call +971 52 827 7836.",
+    name: "Water Heater Installation & Replacement",
+    short: "New and replacement water heaters (geysers) fitted the same day, all brands including Ariston.",
+    intro: "Moving in, upgrading or replacing a geyser that has given up? Our plumbers install and replace electric storage and instant water heaters across Dubai, often on the same day you call. We fit all brands, including Ariston, remove the old unit and test everything before we leave.",
+    seoDescription: "Water heater installation and replacement in Dubai: same-day geyser fitting, emergency replacement, all brands incl. Ariston. Call +971 52 827 7836.",
     badges: ["Same-day installation", "All brands incl. Ariston", "Old unit removed", "Leak-tested before we leave"],
     includes: [
       "Wall mounting on a secure bracket",
@@ -155,6 +155,8 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
       ["Which brands do you install?", "All brands, including Ariston. If you have already bought a heater, we will install it."],
       ["Can you supply the water heater?", "Yes. Tell us the size and type you want and we will confirm the price of the unit before we bring it."],
       ["Do you remove and dispose of the old geyser?", "Yes. When we replace a heater we disconnect and take away the old unit."],
+      ["Can you replace a water heater in an emergency?", "Yes. If your geyser has failed or is leaking badly, call or WhatsApp us day or night and we will arrange the earliest available visit to replace it."],
+      ["How do I know whether to replace or repair my water heater?", "If the tank itself is leaking or rusted, replacement is usually the better choice. Element, thermostat and valve faults can normally be repaired, and our water heater repair and service team can check it first."],
       ["Is there a visit charge?", "There is an AED 100 visit charge, which is adjusted in your final bill when you go ahead with the work."],
     ],
     icon: "flame",

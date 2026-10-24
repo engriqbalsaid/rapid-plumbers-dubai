@@ -226,6 +226,9 @@ export function Popular() {
           </Link>
         ))}
       </div>
+      <p className="mt-6 text-sm text-ink/70">
+        Need a new geyser? See our <Link href="/services/water-heater-installation" className="font-medium text-brand hover:underline">water heater installation and replacement</Link> service.
+      </p>
     </section>
   );
 }
