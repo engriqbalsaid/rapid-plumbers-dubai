@@ -20,6 +20,7 @@ export type ServiceExtra = {
   sections?: { heading: string; body?: string; items?: string[] }[];
   table?: { heading: string; intro?: string; cols: [string, string]; rows: [string, string][]; note?: string };
   pricing?: string; // replaces the generic "How pricing works" text
+  crosslink?: { before: string; slug: string; label: string; after: string }; // sentence linking to a related service
 };
 
 const WATER_HEATER_PRICING =
@@ -31,6 +32,12 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
       "A new water heater needs to be fitted properly to be safe and last. We mount it securely, fit new hoses and valves where needed, connect it to your existing electrical supply and run it until the water is hot, checking every joint for leaks.",
       "For replacements, we drain and disconnect the old geyser, check the pipework and valves it was connected to, and take the old unit away when the new one is working.",
     ],
+    crosslink: {
+      before: "Not sure the heater needs replacing? Our ",
+      slug: "water-heater-service",
+      label: "water heater repair and service",
+      after: " team can check it first, since element, thermostat and valve faults can often be repaired.",
+    },
     sections: [
       {
         heading: "Water heaters we install",
@@ -42,8 +49,12 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
         ],
       },
       {
-        heading: "Water heater replacement",
+        heading: "Water heater (geyser) replacement in Dubai",
         body: "If your geyser is leaking from the tank, rusting or no longer heating, replacing it is usually the better option. We remove the old unit, fit the new one in the same visit and make sure the valves and connections are in good condition, so you are not left without hot water.",
+      },
+      {
+        heading: "Emergency water heater replacement",
+        body: "A failed or leaking water heater can leave you without hot water and risk water damage. Call or WhatsApp us day or night, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
       },
     ],
     table: {
@@ -69,6 +80,12 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
       "Water heaters work hard in Dubai homes, and hard water scales the element and tank. Common faults include no hot water, slow heating, leaks from pipe connections and noisy operation.",
       "We diagnose the fault, replace elements, thermostats and valves, and repair leaking connections. Every repair is checked for leaks and correct operation before we leave.",
     ],
+    crosslink: {
+      before: "If the tank itself is leaking or rusted, see our ",
+      slug: "water-heater-installation",
+      label: "water heater installation and replacement",
+      after: " service. We fit a new geyser, usually in the same visit.",
+    },
     sections: [
       {
         heading: "Ariston water heater repair and service",

@@ -59,6 +59,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div>
           <p className="text-lg text-ink/75">{s.intro}</p>
           {x?.details.map((d) => <p key={d} className="mt-4 text-ink/70">{d}</p>)}
+          {x?.crosslink && (
+            <p className="mt-4 text-ink/70">
+              {x.crosslink.before}
+              <Link href={`/services/${x.crosslink.slug}`} className="font-medium text-brand hover:underline">{x.crosslink.label}</Link>
+              {x.crosslink.after}
+            </p>
+          )}
           <h2 className="mt-10 text-2xl font-bold text-ink">What’s included</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {s.includes.map((i) => (<li key={i} className="flex items-center gap-2 text-sm font-medium text-ink/80"><CheckCircle2 size={18} className="shrink-0 text-accent" /> {i}</li>))}
