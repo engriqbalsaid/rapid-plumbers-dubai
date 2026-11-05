@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { CheckCircle2 } from "lucide-react";
 import { Shell } from "@/components/Shell";
-import { PageHero, BookBand, HowSteps, WhyUs, wrap } from "@/components/PageParts";
+import { PageHero, BookBand, HowSteps, WhyUs, Ld, wrap } from "@/components/PageParts";
+import { pageLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { Photo, Gallery } from "@/components/Photo";
 import { IMG, type ImgKey } from "@/lib/images";
@@ -23,6 +24,7 @@ export default function Page() {
   const pts = ["Background-checked professionals", "Upfront pricing, no hidden fees", "On-time service, every time", "Spare parts at fair market rates", "24/7 emergency availability"];
   return (
     <Shell>
+      <Ld data={pageLd("AboutPage", "/about", "About Rapid Plumbers Dubai", "Rapid Plumbers Dubai: background-checked plumbers, upfront pricing and on-time service across Dubai.")} />
       <PageHero title="About Rapid Plumbers Dubai" sub="We make home plumbing simple and stress-free." crumbs={[["About Us"]]} />
       <section className={`${wrap} grid items-center gap-12 py-12 lg:grid-cols-2`}>
         <Photo src={IMG.about.src} alt={IMG.about.alt} className="aspect-[4/4] rounded-2xl shadow-lg" />

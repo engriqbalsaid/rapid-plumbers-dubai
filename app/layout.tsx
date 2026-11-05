@@ -5,20 +5,9 @@ import "./globals.css";
 import { SITE } from "@/lib/site";
 import { IMG } from "@/lib/images";
 import { LeadClickTracker } from "@/components/LeadClickTracker";
-
-// Business details for every page (services, areas, about, contact, legal).
-const businessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Plumber",
-  name: SITE.name,
-  url: SITE.url,
-  telephone: SITE.phone,
-  email: SITE.email,
-  areaServed: "Dubai",
-  parentOrganization: { "@type": "Organization", name: SITE.operator, url: SITE.operatorUrl },
-  openingHours: "Mo-Su 00:00-23:59",
-  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
-};
+import { WebMcp } from "@/components/WebMcp";
+import { siteGraph } from "@/lib/schema";
+import { contactInfo, listAreas, listServices } from "@/lib/agent";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["500", "700"] });
@@ -50,9 +39,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${jakarta.variable} ${caveat.variable} antialiased`}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph()) }} />
         {children}
         <LeadClickTracker />
+        <WebMcp services={listServices()} areas={listAreas()} contact={contactInfo()} />
         {/* Set up gtag first so lead events from early taps are queued, not dropped. */}
         <Script id="gtag-init" strategy="beforeInteractive">{`
           window.dataLayer = window.dataLayer || [];
