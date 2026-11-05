@@ -5,14 +5,9 @@ import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { SERVICES, AREAS } from "@/lib/data";
 import { SITE } from "@/lib/site";
+import { trackLead } from "@/lib/track";
 
 type Status = "idle" | "sending" | "sent" | "error";
-
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
 
 const CODES: [string, string][] = [
   ["+971", "UAE"], ["+966", "Saudi Arabia"], ["+968", "Oman"], ["+974", "Qatar"], ["+965", "Kuwait"], ["+973", "Bahrain"],
@@ -41,8 +36,8 @@ export function ContactForm({ service, heading = "Request a plumber" }: { servic
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
-      // GA4: record a lead when the enquiry has been sent successfully.
-      window.gtag?.("event", "generate_lead", { form_name: "contact_form", service_name: f.service, page_path: path });
+      // Record a lead (GA4 + Google Ads) once the enquiry has been sent.
+      trackLead("generate_lead", { form_name: "contact_form", service_name: f.service, page_path: path });
       setStatus("sent");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
