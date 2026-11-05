@@ -60,7 +60,11 @@ export function ContactForm({ service, heading = "Request a plumber" }: { servic
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-2xl border border-black/5 bg-white p-6 shadow-sm">
+    <form
+      onSubmit={submit}
+      {...({ toolname: "request_plumber", tooldescription: "Request a plumber in Dubai. Fill in the details; the visitor reviews and presses Send Request to submit." } as Record<string, string>)}
+      className="space-y-4 rounded-2xl border border-black/5 bg-white p-6 shadow-sm"
+    >
       <h2 className="text-xl font-bold text-ink">{heading}</h2>
       <label className="block text-sm font-medium text-ink/80">Your name<input required maxLength={100} className={field} value={f.name} onChange={set("name")} autoComplete="name" /></label>
       <div>

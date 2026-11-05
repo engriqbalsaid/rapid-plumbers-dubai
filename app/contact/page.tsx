@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock, Building2 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Shell } from "@/components/Shell";
-import { PageHero, BookBand, Faq, HowSteps, wrap } from "@/components/PageParts";
+import { PageHero, BookBand, Faq, HowSteps, Ld, wrap } from "@/components/PageParts";
+import { pageLd } from "@/lib/schema";
 import { ContactForm } from "@/components/ContactForm";
 import { FAQS } from "@/lib/data";
 import { SITE } from "@/lib/site";
@@ -24,6 +25,7 @@ export default function Page() {
   ] as const;
   return (
     <Shell>
+      <Ld data={pageLd("ContactPage", "/contact", "Contact Rapid Plumbers Dubai", "Call or WhatsApp Rapid Plumbers Dubai for 24/7 plumbing help anywhere in Dubai.")} />
       <PageHero title="Contact Us" sub="Tell us what’s wrong — we’ll get a plumber to you." crumbs={[["Contact"]]} />
       <section className={`${wrap} grid items-start gap-10 py-12 lg:grid-cols-2`}>
         <div>

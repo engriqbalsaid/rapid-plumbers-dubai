@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, HowSteps, WhyUs, Faq, faqLd, Ld, wrap } from "@/components/PageParts";
 import { ServiceIcon } from "@/components/ServiceIcon";
+import { pageLd, serviceListLd } from "@/lib/schema";
 import { SERVICES, FAQS } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -15,6 +16,8 @@ export default function Page() {
   return (
     <Shell>
       <Ld data={faqLd(FAQS.slice(0, 8))} />
+      <Ld data={pageLd("CollectionPage", "/services", "Plumbing services in Dubai", "All plumbing services offered by Rapid Plumbers Dubai.")} />
+      <Ld data={serviceListLd()} />
       <PageHero title="Plumbing Services in Dubai" sub="From a dripping tap to a burst pipe — fast, tidy and fairly priced." crumbs={[["Services"]]} />
       <section className={`${wrap} max-w-4xl pt-10 text-ink/75`}>
         <p className="text-lg">Rapid Plumbers Dubai offers a full range of residential and commercial plumbing services across the city. Pick the service you need below to see what’s included, when to call us and answers to common questions.</p>

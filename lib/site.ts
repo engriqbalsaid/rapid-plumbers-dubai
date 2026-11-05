@@ -24,6 +24,10 @@ export const SITE = {
     whatsapp_click: "",
     generate_lead: "",
   },
+  // Public profiles of this business (Google Business Profile, Facebook, Instagram,
+  // LinkedIn, directory listings...). Added to the structured data as `sameAs` so
+  // search engines and AI agents can confirm it is the same business. Add real URLs only.
+  sameAs: [] as string[],
   operator: "Top Tier Technical Services",
   operatorUrl: "https://www.toptiertechservices.com",
   hours: "24 hours, 7 days a week",

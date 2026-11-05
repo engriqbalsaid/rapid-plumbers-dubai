@@ -3,12 +3,14 @@ import { Phone, BadgeCheck } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { STEPS, WHY } from "@/lib/content";
 import { SITE } from "@/lib/site";
+import { breadcrumbLd } from "@/lib/schema";
 
 export const wrap = "mx-auto max-w-7xl px-5";
 
 export function PageHero({ title, sub, crumbs, badges }: { title: string; sub?: string; crumbs: [string, string?][]; badges?: string[] }) {
   return (
     <section className="bg-brand-deep text-white">
+      <Ld data={breadcrumbLd(crumbs)} />
       <div className={`${wrap} py-12 lg:py-12`}>
         <nav aria-label="Breadcrumb" className="text-xs text-white/60">
           <Link href="/" className="hover:text-white">Home</Link>
