@@ -53,13 +53,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
         {children}
         <LeadClickTracker />
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
-        <Script id="ga4-init" strategy="afterInteractive">{`
+        {/* Set up gtag first so lead events from early taps are queued, not dropped. */}
+        <Script id="gtag-init" strategy="beforeInteractive">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${SITE.gaId}');
+          gtag('config', '${SITE.gaId}');${SITE.adsId ? `
+          gtag('config', '${SITE.adsId}');` : ""}
         `}</Script>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
       </body>
     </html>
   );

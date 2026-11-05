@@ -1,30 +1,26 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackLead } from "@/lib/track";
 
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}
-
-// Sends GA4 events when visitors tap a phone or WhatsApp link anywhere on the
-// site, so calls and WhatsApp chats can be marked as key events in GA4.
+// Sends lead events when visitors tap a phone or WhatsApp link anywhere on the
+// site, so calls and WhatsApp chats count in GA4 and Google Ads.
 export function LeadClickTracker() {
   useEffect(() => {
     function handleClick(event: MouseEvent) {
       const link = (event.target as Element | null)?.closest?.("a[href]");
       const href = link?.getAttribute("href") ?? "";
-      const name = href.startsWith("tel:") ? "phone_click" : href.includes("wa.me/") ? "whatsapp_click" : null;
+      const name = href.startsWith("tel:") ? "phone_click" : /wa\.me\/|api\.whatsapp\.com|whatsapp:\/\//.test(href) ? "whatsapp_click" : null;
       if (!name) return;
-      window.gtag?.("event", name, {
+      trackLead(name, {
         link_url: href,
         page_path: window.location.pathname,
         button_location: link?.getAttribute("data-track") ?? "link",
       });
     }
-    document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    // Capture phase, so the event is sent even if a handler stops propagation.
+    document.addEventListener("click", handleClick, true);
+    return () => document.removeEventListener("click", handleClick, true);
   }, []);
 
   return null;

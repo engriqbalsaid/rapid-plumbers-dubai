@@ -14,6 +14,16 @@ export const SITE = {
   address: "Business Bay, Dubai, UAE",
   notifyEmail: "iqbalsaid99@gmail.com", // form enquiries are emailed here via Resend
   gaId: "G-FJQRD368PR", // Google Analytics 4 measurement ID
+  // Google Ads conversion tracking. Paste the tag ID ("AW-123456789") and the
+  // label of each conversion action from Google Ads > Goals > Conversions >
+  // (action) > Tag setup > "Use Google tag" (the part after the slash in
+  // send_to: 'AW-123456789/AbC-D_efG'). Empty values switch that part off.
+  adsId: "",
+  adsConversionLabels: {
+    phone_click: "",
+    whatsapp_click: "",
+    generate_lead: "",
+  },
   operator: "Top Tier Technical Services",
   operatorUrl: "https://www.toptiertechservices.com",
   hours: "24 hours, 7 days a week",
