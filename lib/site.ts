@@ -1,4 +1,4 @@
-// TODO: replace the placeholder email and address with the real ones.
+// TODO: replace the placeholder email with the real one.
 const WA_NUMBER = "971528277836";
 // Pre-filled text when a visitor taps a WhatsApp button.
 const WA_MESSAGE = "Hello Rapid Plumbers Dubai, I need a plumber.\n\nService needed:\nArea / building:\nProblem:";
@@ -11,7 +11,7 @@ export const SITE = {
   whatsappBase: `https://wa.me/${WA_NUMBER}`,
   whatsapp: `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`,
   email: "info@rapidplumbersdubai.com",
-  address: "Business Bay, Dubai, UAE",
+  address: "Al Khabeesi, Dubai, UAE",
   notifyEmail: "iqbalsaid99@gmail.com", // form enquiries are emailed here via Resend
   gaId: "G-FJQRD368PR", // Google Analytics 4 measurement ID
   // Google Ads conversion tracking. Paste the tag ID ("AW-123456789") and the

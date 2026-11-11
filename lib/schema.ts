@@ -44,7 +44,7 @@ export function siteGraph() {
         image: abs(SERVICES[0].image),
         telephone: SITE.phone,
         email: SITE.email,
-        address: { "@type": "PostalAddress", streetAddress: "Business Bay", addressLocality: "Dubai", addressCountry: "AE" },
+        address: { "@type": "PostalAddress", streetAddress: "Al Khabeesi", addressLocality: "Dubai", addressCountry: "AE" },
         areaServed: [
           { "@type": "City", name: "Dubai" },
           ...AREAS.map((a) => ({ "@type": "Place", name: `${a.name}, Dubai`, url: abs(`/areas/${a.slug}`) })),
