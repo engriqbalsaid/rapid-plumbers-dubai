@@ -22,6 +22,15 @@ export function siteGraph() {
         name: SITE.operator,
         legalName: `${SITE.operator} LLC`,
         url: SITE.operatorUrl,
+        telephone: SITE.operatorPhone,
+        email: SITE.operatorEmail,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: SITE.operatorAddress.street,
+          addressLocality: SITE.operatorAddress.locality,
+          addressRegion: SITE.operatorAddress.region,
+          addressCountry: SITE.operatorAddress.country,
+        },
         sameAs: [SITE.operatorUrl, ...SITE.operatorSameAs],
       },
       {

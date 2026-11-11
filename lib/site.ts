@@ -30,6 +30,10 @@ export const SITE = {
   sameAs: [] as string[],
   operator: "Top Tier Technical Services",
   operatorUrl: "https://www.toptiertechservices.com",
+  // The operator's contact details (from its own website), for its Organization node.
+  operatorPhone: "+971 52 827 7836",
+  operatorEmail: "info@toptiertechservices.com",
+  operatorAddress: { street: "Al Shaikh Building 05, Al Khabeesi", locality: "Dubai", region: "Dubai", country: "AE" },
   // The operator's public profiles (from its own website), listed as its sameAs.
   operatorSameAs: [
     "https://www.instagram.com/toptiertechservices",
