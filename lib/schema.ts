@@ -20,7 +20,9 @@ export function siteGraph() {
         "@type": "Organization",
         "@id": ID.operator,
         name: SITE.operator,
+        legalName: `${SITE.operator} LLC`,
         url: SITE.operatorUrl,
+        sameAs: [SITE.operatorUrl, ...SITE.operatorSameAs],
       },
       {
         "@type": ["LocalBusiness", "Plumber"],

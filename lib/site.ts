@@ -30,5 +30,11 @@ export const SITE = {
   sameAs: [] as string[],
   operator: "Top Tier Technical Services",
   operatorUrl: "https://www.toptiertechservices.com",
+  // The operator's public profiles (from its own website), listed as its sameAs.
+  operatorSameAs: [
+    "https://www.instagram.com/toptiertechservices",
+    "https://www.facebook.com/toptiertechservices",
+    "https://maps.google.com/maps?cid=9247773250980351581",
+  ],
   hours: "24 hours, 7 days a week",
 };
