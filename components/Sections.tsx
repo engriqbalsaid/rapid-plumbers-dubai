@@ -22,12 +22,6 @@ const Eyebrow = ({ children }: { children: React.ReactNode }) => (
 );
 
 export function Hero() {
-  const stats = [
-    [Users, "5,000+", "Happy Customers"],
-    [Star, "4.9", "Avg. Rating"],
-    [Clock, "24/7", "Emergency Support"],
-    [ShieldCheck, "100%", "Satisfaction"],
-  ] as const;
   return (
     <section id="home" className={`${wrap} grid items-center gap-10 py-10 lg:grid-cols-2 lg:py-14`}>
       <div>
@@ -44,29 +38,6 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a href={SITE.whatsapp} className={primary}>Book a Plumber</a>
           <Link href="/services" className={outline}>Explore Services</Link>
-        </div>
-        <dl className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-4">
-          {stats.map(([Icon, v, l]) => (
-            <div key={l} className="sm:border-l sm:border-black/10 sm:pl-5 first:border-0 first:pl-0">
-              <Icon size={20} className="text-accent" />
-              <dt className="mt-2 text-xl font-bold text-ink">{v}</dt>
-              <dd className="text-xs text-ink/60">{l}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-8 flex items-center gap-3">
-          <div className="flex -space-x-2">
-            {["#0b4d43", "#1aa38a", "#073a33", "#6b7f7a"].map((c) => (
-              <span key={c} className="h-8 w-8 rounded-full border-2 border-white" style={{ background: c }} />
-            ))}
-          </div>
-          <div className="text-xs text-ink/60">
-            Trusted by homes across Dubai
-            <div className="flex items-center gap-1 text-amber-400">
-              {Array.from({ length: 5 }).map((_, i) => <Star key={i} size={12} fill="currentColor" />)}
-              <span className="ml-1 text-ink/60">(300+ Reviews)</span>
-            </div>
-          </div>
         </div>
       </div>
       <div className="relative">
