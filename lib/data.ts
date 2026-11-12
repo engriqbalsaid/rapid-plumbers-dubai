@@ -249,6 +249,7 @@ export const AREAS = [
 export const FAQS: [string, string][] = [
   ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting, water heater installation and repair, and water pump repair."],
   ["Do you work 24/7?", "Yes. Call or WhatsApp us any time for emergencies anywhere in Dubai."],
+  ["Is there a 24 hour plumber near me in Dubai?", "Yes. Our 24 hour plumbers cover all major Dubai communities, day and night. Call or WhatsApp us with your area and the problem, and we confirm when a plumber can reach you."],
   ["How is pricing worked out?", "We quote before work begins. Labour and spare parts are explained separately, so there are no surprises."],
   ["Do I pay for spare parts separately?", "Yes. Parts are charged at market rates and we confirm the cost with you before we fit anything."],
   ["Is there a visit or inspection charge?", "If you decide not to go ahead after the plumber has inspected the problem, a call-out charge may apply. We tell you this when you book."],
