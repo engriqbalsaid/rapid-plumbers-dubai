@@ -49,12 +49,12 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
         ],
       },
       {
-        heading: "Water heater (geyser) replacement in Dubai",
+        heading: "Water heater, geyser and boiler replacement in Dubai",
         body: "If your geyser is leaking from the tank, rusting or no longer heating, replacing it is usually the better option. We remove the old unit, fit the new one in the same visit and make sure the valves and connections are in good condition, so you are not left without hot water.",
       },
       {
-        heading: "Emergency water heater replacement",
-        body: "A failed or leaking water heater can leave you without hot water and risk water damage. Call or WhatsApp us day or night, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
+        heading: "Emergency water heater and hot water tank replacement",
+        body: "A failed or leaking water heater or hot water tank can leave you without hot water and risk water damage. Call or WhatsApp us day or night, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
       },
     ],
     table: {
@@ -142,6 +142,12 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
       "Plumbing emergencies rarely happen at a convenient time. A pipe can burst in the middle of the night, a toilet can overflow while you’re away, or a water heater can start leaking onto a ceiling. In apartments, one uncontrolled leak can also damage the units below, so quick action matters.",
       "Our emergency plumbers focus first on stopping the water and limiting damage, then on a lasting repair. Where a part isn’t available on the spot, we make the situation safe and return with the right fitting as soon as possible.",
     ],
+    crosslink: {
+      before: "If your geyser has burst or stopped heating, see our ",
+      slug: "water-heater-installation",
+      label: "emergency water heater replacement",
+      after: " service. We can usually fit a new one the same day.",
+    },
     tips: ["Know where your main water isolation valve is and how to close it.", "Switch off the water heater if a pipe near it is leaking.", "Turn off electricity to wet areas only if you can do so safely.", "Take photos of the damage for your landlord or insurer."],
   },
   "hourly-plumber": {

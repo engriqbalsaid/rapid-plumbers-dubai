@@ -45,6 +45,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     "@context": "https://schema.org",
     "@type": "Service",
     name: s.name,
+    ...(s.alsoCalled && { alternateName: s.alsoCalled }),
     description: s.intro,
     provider: { "@type": "Plumber", name: SITE.name, url: SITE.url, telephone: SITE.phone, parentOrganization: { "@type": "Organization", name: SITE.operator, url: SITE.operatorUrl } },
     areaServed: { "@type": "City", name: "Dubai" },
