@@ -35,7 +35,7 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     crosslink: {
       before: "Not sure the heater needs replacing? Our ",
       slug: "water-heater-service",
-      label: "water heater repair and service",
+      label: "water heater service and emergency call-out",
       after: " team can check it first, since element, thermostat and valve faults can often be repaired.",
     },
     sections: [
@@ -88,8 +88,12 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     },
     sections: [
       {
-        heading: "Ariston water heater repair and service",
-        body: "Ariston is one of the most common water heater brands in Dubai. We repair and service Ariston storage and instant heaters, including element and thermostat replacement, safety valve replacement, leak repair and descaling.",
+        heading: "Ariston water heater service",
+        body: "Ariston is one of the most common water heater brands in Dubai. We service Ariston storage and instant heaters, including element and thermostat replacement, safety valve replacement, leak repair and descaling.",
+      },
+      {
+        heading: "Emergency water heater call-outs",
+        body: "A geyser that is leaking onto a ceiling or has stopped heating cannot wait. Call or WhatsApp us, and we send the earliest available plumber to isolate the heater, stop the leak and find the cause. If the tank has failed, we can usually fit a replacement in the same visit.",
       },
     ],
     tips: ["Switch the heater off if you notice a leak.", "Don’t ignore a dripping pressure relief valve.", "Have scaling checked if hot water has become slow or noisy.", "Make sure the isolation valve above the heater works."],
