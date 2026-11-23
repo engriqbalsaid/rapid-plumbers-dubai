@@ -15,6 +15,18 @@ const nextConfig: NextConfig = {
         destination: "https://rapidplumbersdubai.com/:path*",
         permanent: true,
       },
+      // Old URLs still used as final URLs in the Google Ads water heater
+      // campaign; they 404 on the rebuilt site.
+      {
+        source: "/installation/water-heater",
+        destination: "/services/water-heater-installation",
+        permanent: true,
+      },
+      {
+        source: "/water-heater/replacement",
+        destination: "/services/water-heater-installation",
+        permanent: true,
+      },
     ];
   },
 };
