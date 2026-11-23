@@ -56,6 +56,21 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
         heading: "Emergency water heater and hot water tank replacement",
         body: "A failed or leaking water heater or hot water tank can leave you without hot water and risk water damage. Call or WhatsApp us day or night, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
       },
+      {
+        heading: "How a water heater replacement works",
+        items: [
+          "Power switched off at the isolator and the water supply closed",
+          "Old geyser drained, disconnected and removed",
+          "New water heater mounted on a secure bracket",
+          "New hoses, valves and connections fitted",
+          "Heater filled, leak-tested and checked for hot water",
+          "Old unit taken away and the area left clean",
+        ],
+      },
+      {
+        heading: "Water heater replacement and installation cost in Dubai",
+        body: "The cost depends on the size and brand of the heater, whether you supply it or we do, and the work needed to remove the old unit and refit pipes and valves. We confirm the price of the unit before we bring it, and your plumber confirms the labour before starting. There is an AED 100 visit charge, adjusted in your final bill when you go ahead.",
+      },
     ],
     table: {
       heading: "Which size water heater do I need?",
@@ -193,6 +208,13 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     details: [
       "A new shower head can improve your daily routine and cut limescale problems. We install fixed round and rectangular heads, rain heads and hand showers, and replace worn hoses and holders.",
       "Each installation is sealed correctly with thread tape, checked for leaks at the arm and wall connection, and tested at both hot and cold temperatures.",
+    ],
+    sections: [
+      {
+        heading: "Shower head and handset replacement",
+        body: "Whether you want to replace a shower head with a rain head, fit a new hand shower or swap a cracked handset and hose, we check the thread size and the connection first, then fit and seal it so it doesn’t leak. We can fit a shower head or handset you have bought, or advise on one that suits your shower.",
+        items: ["Shower head replacement", "Shower handset and hose replacement", "Rain and rectangular shower heads", "Leak check at the arm and wall connection"],
+      },
     ],
     tips: ["Check the thread size of your shower arm before buying.", "Soak limescaled heads in vinegar to restore spray.", "Replace hoses showing kinks or cracks.", "Bring in a friend’s help for heavy rain heads if you plan to install yourself."],
   },
