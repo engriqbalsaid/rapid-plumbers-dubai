@@ -9,6 +9,7 @@ export type Service = {
   signs: string[];
   faqs: [string, string][];
   seoDescription?: string; // overrides the generated meta description
+  metaTitle?: string; // overrides "{name} in Dubai" in the page <title> (the layout adds the brand)
   alsoCalled?: string[]; // other names people search for, listed as the Service's alternateName
   badges?: string[]; // short selling points shown in the page hero
   icon: "droplets" | "waves" | "flame" | "wrench" | "clock" | "siren" | "shower" | "toilet" | "spray";
@@ -42,6 +43,7 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     faqs: [
       ["How does hourly booking work?", "Choose a time slot and our plumber works through your list. You pay for the time used plus any spare parts."],
       ["Are spare parts charged separately?", "Yes, at market rates, and we confirm the price before fitting anything."],
+      ["How much is a plumber per hour in Dubai?", "You pay for the time used plus any spare parts. We confirm how the time is charged when you book, before a plumber is sent, so there are no surprises."],
     ],
     icon: "clock",
     photo: "kitchen",
@@ -103,7 +105,12 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     intro: "Upgrade your bathroom with a new shower head or hand shower. We fit and seal it correctly so it doesn’t leak.",
     includes: ["Round shower head installation", "Rectangular shower head installation", "Hand shower and hose replacement", "Shower mixer check"],
     signs: ["Weak or uneven spray", "Limescale-blocked shower head", "Leaking shower hose"],
-    faqs: [["How long does installation take?", "Most shower head installations take well under an hour."]],
+    alsoCalled: ["Shower head replacement", "Shower handset replacement", "Hand shower installation"],
+    faqs: [
+      ["How long does installation take?", "Most shower head installations take well under an hour."],
+      ["Can you replace a shower handset or shower head?", "Yes. We replace shower heads, hand showers, hoses and holders, check the thread and the seal, and test the shower hot and cold before we leave."],
+      ["Can you fit a shower head I bought myself?", "Yes. We install customer-supplied shower heads and hand showers. Check the thread size of your shower arm or hose before buying."],
+    ],
     icon: "shower",
     photo: "bathroom",
   },
@@ -134,7 +141,8 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     name: "Water Heater Installation & Replacement",
     short: "New and replacement water heaters (geysers) fitted the same day, all brands including Ariston.",
     intro: "Moving in, upgrading or replacing a geyser that has given up? Our plumbers install and replace electric storage and instant water heaters (also called geysers, boilers or hot water tanks) across Dubai, often on the same day you call. We fit all brands, including Ariston, remove the old unit and test everything before we leave.",
-    seoDescription: "Water heater, geyser and boiler installation and replacement in Dubai: same-day fitting, emergency replacement, all brands. Call +971 52 827 7836.",
+    metaTitle: "Water Heater Installation & Replacement",
+    seoDescription: "Water heater, geyser and boiler installation and replacement in Dubai, including emergency hot water tank replacement. All brands. Call +971 52 827 7836.",
     alsoCalled: ["Geyser installation", "Boiler installation", "Hot water tank replacement", "Emergency water heater replacement"],
     badges: ["Same-day installation", "All brands incl. Ariston", "Old unit removed", "Leak-tested before we leave"],
     includes: [
@@ -160,6 +168,10 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
       ["Can you replace a water heater in an emergency?", "Yes. If your geyser has failed or is leaking badly, call or WhatsApp us day or night and we will arrange the earliest available visit to replace it."],
       ["Is a water heater the same as a boiler or geyser?", "In most Dubai homes, yes. \"Boiler\", \"geyser\" and \"hot water tank\" usually mean the electric water heater in the bathroom or kitchen, and we install and replace all of them. If you are not sure what type you have, send us a photo on WhatsApp."],
       ["How do I know whether to replace or repair my water heater?", "If the tank itself is leaking or rusted, replacement is usually the better choice. Element, thermostat and valve faults can normally be repaired, and our water heater service team can check it first."],
+      ["How much does water heater replacement cost in Dubai?", "The price depends on the size, type and brand of the new heater and the work involved. We confirm the price of the unit before we bring it, and your plumber confirms the labour before starting. There is an AED 100 visit charge, adjusted in your final bill when you go ahead."],
+      ["What is the difference between water heater installation and replacement?", "Installation fits a heater where there is none, for example in a new home. Replacement removes your old heater and fits a new one in its place, including new hoses and valves where needed."],
+      ["Which size water heater should I choose?", "It depends on how many people use hot water. As a rough guide, 30 to 50 litres suits one or two people, 50 to 80 litres suits three or four, and 80 to 100 litres suits larger households. Tell us when you book and we will advise."],
+      ["Is it safe to change a water heater myself?", "It is not a good DIY job. A water heater has to be mounted securely and connected correctly to the water supply, the safety valves and the electrical isolator. Our plumber fits it and leak-tests it."],
       ["Is there a visit charge?", "There is an AED 100 visit charge, which is adjusted in your final bill when you go ahead with the work."],
     ],
     icon: "flame",
@@ -248,10 +260,18 @@ export const AREAS = [
   "Jumeirah Lake Towers", "Mirdif",
 ].map((name) => ({ name, slug: name.toLowerCase().replace(/ /g, "-") }));
 
+// Short names people search for, used in area page titles.
+export const AREA_ALIAS: Record<string, string> = {
+  "jumeirah-village-circle": "JVC",
+  "jumeirah-lake-towers": "JLT",
+};
+
 export const FAQS: [string, string][] = [
   ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting, water heater installation and service, and water pump repair."],
   ["Do you work 24/7?", "Yes. Call or WhatsApp us any time for emergencies anywhere in Dubai."],
   ["Is there a 24 hour plumber near me in Dubai?", "Yes. Our 24 hour plumbers cover all major Dubai communities, day and night. Call or WhatsApp us with your area and the problem, and we confirm when a plumber can reach you."],
+  ["Is there an emergency plumber in Dubai?", "Yes. Our emergency plumbers take calls and WhatsApp messages day and night for burst pipes, overflowing toilets, sewage backups, major leaks and failed water heaters. Tell us your area and the problem and we confirm when a plumber can reach you."],
+  ["Do you offer affordable plumbing in Dubai?", "We keep pricing clear: labour and spare parts are explained before work begins. For small jobs, a 30-minute quick fix or an hourly booking means you pay for the time you need instead of a full visit."],
   ["How is pricing worked out?", "We quote before work begins. Labour and spare parts are explained separately, so there are no surprises."],
   ["Do I pay for spare parts separately?", "Yes. Parts are charged at market rates and we confirm the cost with you before we fit anything."],
   ["Is there a visit or inspection charge?", "If you decide not to go ahead after the plumber has inspected the problem, a call-out charge may apply. We tell you this when you book."],

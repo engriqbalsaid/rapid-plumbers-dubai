@@ -6,7 +6,7 @@ import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, Faq, HowSteps, WhyUs, faqLd, Ld, wrap } from "@/components/PageParts";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import { AreaPills } from "@/components/AreaPills";
-import { SERVICES, AREAS } from "@/lib/data";
+import { SERVICES, AREAS, AREA_ALIAS } from "@/lib/data";
 import { IMG, areaImages } from "@/lib/images";
 import { Gallery } from "@/components/Photo";
 import { AREA_EXTRA } from "@/lib/content";
@@ -20,8 +20,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = AREAS.find((x) => x.slug === slug);
   if (!a) return {};
-  const title = `Plumber in ${a.name}, Dubai`;
-  const description = `Need a plumber in ${a.name}? Rapid Plumbers Dubai offers emergency call-outs, leak repair, drain unblocking and more. Licensed, insured, 24/7.`;
+  const alias = AREA_ALIAS[a.slug];
+  const title = `Plumber in ${alias ?? a.name}, Dubai`;
+  const description = `Plumber in ${a.name}${alias ? ` (${alias})` : ""}: plumbing services, 24/7 emergency call-outs, leak repair, drain unblocking and water heaters. Call ${SITE.phone}.`;
   const photo = IMG[areaImages(a.slug, AREAS.indexOf(a))[0]];
   return {
     title,
@@ -37,6 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!a) notFound();
   const x = AREA_EXTRA[a.slug];
   const faqs: [string, string][] = [
+    [`Is there a 24 hour plumber in ${a.name}?`, `Yes. Our 24 hour plumbers cover ${a.name} day and night. Call or WhatsApp ${SITE.phone}, tell us the problem and we confirm when a plumber can reach you.`],
     [`Do you offer emergency plumbers in ${a.name}?`, `Yes. We take emergency calls for ${a.name} 24 hours a day, 7 days a week.`],
     [`What plumbing jobs do you handle in ${a.name}?`, `Everything from leaking taps and blocked drains to water heater installation and hidden leak detection, in ${x.homes} and offices.`],
     [`How do I book a plumber in ${a.name}?`, `Message us on WhatsApp or call ${SITE.phone}, tell us the problem and we’ll confirm a time.`],
