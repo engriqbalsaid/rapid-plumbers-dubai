@@ -18,11 +18,14 @@ export const SITE = {
   // label of each conversion action from Google Ads > Goals > Conversions >
   // (action) > Tag setup > "Use Google tag" (the part after the slash in
   // send_to: 'AW-123456789/AbC-D_efG'). Empty values switch that part off.
-  adsId: "",
+  // Account: Top Tier Technical Services. All three events currently report to
+  // the "Water heater" conversion action; give each its own label once separate
+  // actions (call / WhatsApp / form) are created in Google Ads.
+  adsId: "AW-16642476113",
   adsConversionLabels: {
-    phone_click: "",
-    whatsapp_click: "",
-    generate_lead: "",
+    phone_click: "PaiqCNrK0IAaENGQ4P89",
+    whatsapp_click: "PaiqCNrK0IAaENGQ4P89",
+    generate_lead: "PaiqCNrK0IAaENGQ4P89",
   },
   // Public profiles of this business (Google Business Profile, Facebook, Instagram,
   // LinkedIn, directory listings...). Added to the structured data as `sameAs` so
