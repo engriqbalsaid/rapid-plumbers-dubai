@@ -12,6 +12,8 @@
   --color-brand-dark: #073a33;
   --color-brand-deep: #0a2f2a;
   --color-accent: #1aa38a;
+  /* Accent for small text on light backgrounds: #1aa38a is only 3:1 there, this is 5:1. */
+  --color-accent-dark: #0f7a64;
   --color-sand: #fbeed5;
   --color-ink: #1b2422;
   --font-sans: var(--font-jakarta);

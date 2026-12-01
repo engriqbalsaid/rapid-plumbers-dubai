@@ -15,10 +15,10 @@ const primary = `${btn} bg-brand text-white hover:bg-brand-dark`;
 const outline = `${btn} border border-black/10 bg-white text-ink hover:border-brand`;
 const wrap = "mx-auto max-w-7xl px-5";
 const Script = ({ children }: { children: React.ReactNode }) => (
-  <em className="font-script text-[1.15em] font-bold not-italic text-accent">{children}</em>
+  <em className="font-script text-[1.15em] font-bold not-italic text-accent-dark">{children}</em>
 );
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-xs font-semibold tracking-wide text-accent">{children}</p>
+  <p className="text-xs font-semibold tracking-wide text-accent-dark">{children}</p>
 );
 
 export function Hero() {

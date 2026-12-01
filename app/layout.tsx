@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { IMG } from "@/lib/images";
+import { CookieBanner } from "@/components/CookieBanner";
 import { LeadClickTracker } from "@/components/LeadClickTracker";
 import { WebMcp } from "@/components/WebMcp";
 import { siteGraph } from "@/lib/schema";
@@ -42,12 +43,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph()) }} />
         {children}
         <LeadClickTracker />
+        <CookieBanner />
         <WebMcp services={listServices()} areas={listAreas()} contact={contactInfo()} />
         {/* Set up gtag first so lead events from early taps are queued, not dropped. */}
         <Script id="gtag-init" strategy="beforeInteractive">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
+          // Consent Mode: granted unless the visitor declined in the cookie banner.
+          var consent = 'granted';
+          try { if (localStorage.getItem('rp_cookie_consent') === 'declined') consent = 'denied'; } catch (e) {}
+          gtag('consent', 'default', { ad_storage: consent, analytics_storage: consent, ad_user_data: consent, ad_personalization: consent });
           gtag('js', new Date());
           gtag('config', '${SITE.gaId}');${SITE.adsId ? `
           gtag('config', '${SITE.adsId}');` : ""}

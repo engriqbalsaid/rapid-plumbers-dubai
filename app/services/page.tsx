@@ -33,7 +33,7 @@ export default function Page() {
             </div>
             <h2 className="text-lg font-bold text-ink">{s.name}</h2>
             <p className="mt-2 text-sm text-ink/65">{s.short}</p>
-            <span className="mt-4 inline-block text-sm font-semibold text-accent">Learn more →</span>
+            <span className="mt-4 inline-block text-sm font-semibold text-accent-dark">Learn more →</span>
           </Link>
         ))}
       </section>
