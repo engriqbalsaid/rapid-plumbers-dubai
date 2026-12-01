@@ -9,7 +9,7 @@ import { AreaPills } from "./AreaPills";
 export function HomeAreas() {
   return (
     <section className={`${wrap} py-12`}>
-      <p className="text-center text-xs font-semibold tracking-wide text-accent">AREAS WE SERVE</p>
+      <p className="text-center text-xs font-semibold tracking-wide text-accent-dark">AREAS WE SERVE</p>
       <h2 className="mt-2 text-center text-3xl font-bold text-ink">Plumbers in Your Part of Dubai</h2>
       <p className="mx-auto mt-3 max-w-2xl text-center text-ink/65">From high-rise apartments in the Marina to family villas in Mirdif, our plumbers cover every major community.</p>
       <div className="mt-8"><AreaPills align="center" /></div>
@@ -46,7 +46,7 @@ export function HomeAbout() {
 export function HomeGallery() {
   return (
     <section className={`${wrap} py-12`}>
-      <p className="text-center text-xs font-semibold tracking-wide text-accent">OUR WORK</p>
+      <p className="text-center text-xs font-semibold tracking-wide text-accent-dark">OUR WORK</p>
       <h2 className="mt-2 text-center text-3xl font-bold text-ink">Plumbing Jobs We Handle Every Day</h2>
       <div className="mt-8"><Gallery cols="sm:grid-cols-4" items={HOME_GALLERY.map((k) => IMG[k])} suffix=" in Dubai" /></div>
     </section>

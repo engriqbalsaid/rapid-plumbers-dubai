@@ -26,7 +26,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         </span>
         <span
           className={`mt-0.5 block text-[10px] font-bold uppercase tracking-[0.2em] ${
-            light ? "text-white/70" : "text-accent"
+            light ? "text-white/70" : "text-accent-dark"
           }`}
         >
           Plumbers Dubai
