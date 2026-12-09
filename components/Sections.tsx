@@ -108,7 +108,7 @@ export function How() {
     [Smile, "You Relax", "Enjoy peace of mind & great results."],
   ] as const;
   return (
-    <section id="how" className="bg-brand-deep pb-0 pt-20 text-white" style={{ borderRadius: "50% 50% 0 0 / 40px 40px 0 0" }}>
+    <section id="how" className="bg-brand-deep pb-16 pt-20 text-white" style={{ borderRadius: "50% 50% 0 0 / 40px 40px 0 0" }}>
       <div className={wrap}>
         <div className="text-center">
           <p className="text-xs font-semibold tracking-wide text-accent">HOW IT WORKS</p>
@@ -126,11 +126,6 @@ export function How() {
               <p className="mt-1 text-sm text-white/65">{d}</p>
             </div>
           ))}
-        </div>
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 rounded-t-xl bg-sand px-6 py-5 text-ink sm:flex-row">
-          <p className="font-bold">Limited Time Offer!</p>
-          <p className="text-sm font-medium">Get 15% OFF on your first service</p>
-          <a href={SITE.whatsapp} className={`${primary} !py-2.5`}>Claim Offer Now</a>
         </div>
       </div>
     </section>
