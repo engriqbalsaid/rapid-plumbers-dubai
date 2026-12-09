@@ -305,5 +305,4 @@ export const FAQS: [string, string][] = [
   ["Can you fit fittings I bought myself?", "Yes. We install customer-supplied taps, mixers, shower heads and jet sprays."],
   ["Can I pay by card or cash?", "Yes — we’ll confirm accepted payment methods when you book."],
   ["Do you work in villas, apartments and offices?", "Yes. We work in villas, apartments, offices and shops across Dubai."],
-  ["Do you offer discounts for repeat customers?", "Ask us about discounts for regular or multiple bookings."],
 ];
