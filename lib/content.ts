@@ -43,7 +43,6 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
         heading: "Water heaters we install",
         items: [
           "Electric storage water heaters (geysers) from 30 to 100 litres",
-          "Instant / tankless water heaters for kitchens and bathrooms",
           "Vertical and horizontal wall-mounted units",
           "All brands, including Ariston",
         ],
@@ -119,7 +118,7 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
       },
       {
         heading: "Ariston water heater service",
-        body: "Ariston is one of the most common water heater brands in Dubai. We service Ariston storage and instant heaters, including element and thermostat replacement, safety valve replacement, leak repair and descaling.",
+        body: "Ariston is one of the most common water heater brands in Dubai. We service Ariston water heaters, including element and thermostat replacement, safety valve replacement, leak repair and descaling.",
       },
       {
         heading: "Emergency water heater call-outs",
