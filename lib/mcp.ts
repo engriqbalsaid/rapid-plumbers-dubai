@@ -48,7 +48,7 @@ export function handleRpc(msg: unknown): unknown | null {
       protocolVersion: SUPPORTED_PROTOCOLS.includes(asked) ? asked : SUPPORTED_PROTOCOLS[0],
       capabilities: { tools: { listChanged: false } },
       serverInfo: { name: "rapid-plumbers-dubai", title: SITE.name, version: MCP_VERSION },
-      instructions: `Read-only information about ${SITE.name}, a 24/7 plumbing service in Dubai. To book, give the customer the phone, WhatsApp or booking-page details from get_contact_info.`,
+      instructions: `Read-only information about ${SITE.name}, a plumbing service in Dubai, open 8 AM to 8 PM, seven days a week. To book, give the customer the phone, WhatsApp or booking-page details from get_contact_info.`,
     });
   }
   if (method === "ping") return isNotification ? null : ok(id, {});

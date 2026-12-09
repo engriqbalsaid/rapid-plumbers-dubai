@@ -21,7 +21,7 @@ const values: [string, string][] = [
 ];
 
 export default function Page() {
-  const pts = ["Background-checked professionals", "Upfront pricing, no hidden fees", "On-time service, every time", "Spare parts at fair market rates", "24/7 emergency availability"];
+  const pts = ["Background-checked professionals", "Upfront pricing, no hidden fees", "On-time service, every time", "Spare parts at fair market rates", "Open 8 AM to 8 PM, 7 days a week"];
   return (
     <Shell>
       <Ld data={pageLd("AboutPage", "/about", "About Rapid Plumbers Dubai", "Rapid Plumbers Dubai: background-checked plumbers, upfront pricing and on-time service across Dubai.")} />

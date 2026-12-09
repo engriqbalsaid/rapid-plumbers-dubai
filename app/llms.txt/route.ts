@@ -5,7 +5,7 @@ export function GET() {
   const u = (p: string) => `${SITE.url}${p}`;
   const body = `# ${SITE.name}
 
-> Licensed, background-checked plumbers across Dubai, available 24/7: emergency call-outs, leak detection and repair, drain unblocking, water heaters, pumps and bathroom fittings. Pricing is explained before work starts. Operated by ${SITE.operator}.
+> Licensed, background-checked plumbers across Dubai, open 8 AM to 8 PM, seven days a week: emergency call-outs, leak detection and repair, drain unblocking, water heaters, pumps and bathroom fittings. Pricing is explained before work starts. Operated by ${SITE.operator}.
 
 Contact: ${SITE.phone} (calls and WhatsApp), ${SITE.email}. Coverage: Dubai, UAE. Hours: ${SITE.hours}.
 

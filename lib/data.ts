@@ -22,8 +22,8 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
   {
     slug: "emergency-plumber",
     name: "Emergency Plumber",
-    short: "Burst pipes, overflows and major leaks fixed fast, 24/7.",
-    intro: "A burst pipe or overflowing toilet can’t wait. Our emergency plumbers across Dubai are on call around the clock to stop the damage and restore your water.",
+    short: "Burst pipes, overflows and major leaks fixed fast, 8 AM to 8 PM every day.",
+    intro: "A burst pipe or overflowing toilet can’t wait. Our emergency plumbers across Dubai are on call from 8 AM to 8 PM, seven days a week, to stop the damage and restore your water.",
     includes: ["Burst pipe repair", "Overflowing toilets and tanks", "Major leak isolation", "No-water diagnosis", "Emergency drain clearing"],
     signs: ["Water gushing from a pipe or ceiling", "Sewage backing up", "No water supply to the whole unit"],
     faqs: [
@@ -31,6 +31,7 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
       ["What should I do before the plumber arrives?", "Switch off the main water valve and the water heater, and move valuables away from the water."],
       ["What counts as a plumbing emergency?", "Burst or leaking pipes you cannot stop, an overflowing toilet, sewage backing up, no water at all, or a water heater leaking onto a ceiling or floor. If in doubt, call or WhatsApp us and describe it."],
       ["Do you fix a leaking or failed water heater as an emergency?", "Yes. Switch the heater off at the isolator and close its valve, then call us. We can usually repair it or fit a replacement, and our water heater pages explain both."],
+      ["What if the emergency happens outside your opening hours?", "We work from 8 AM to 8 PM, seven days a week. If a leak starts outside those hours, close the main water valve, switch off the water heater, move valuables away from the water and message us on WhatsApp, and we will reply when we open. If anyone is at risk, contact the emergency services."],
       ["Can you help if there is no water in my home?", "Yes. We check the main valve, the pipework, the pump and the tank to find why the water has stopped, and tell you what is needed before we start the repair."],
       ["Will you fix the problem on the first visit?", "Our plumbers first stop the water and make the area safe. Most leaks and blockages can be fixed straight away; if a part is not available, we make things safe and return with the right fitting as soon as we can."],
     ],
@@ -175,7 +176,7 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
       ["Which brands do you install?", "All brands, including Ariston. If you have already bought a heater, we will install it."],
       ["Can you supply the water heater?", "Yes. Tell us the size and type you want and we will confirm the price of the unit before we bring it."],
       ["Do you remove and dispose of the old geyser?", "Yes. When we replace a heater we disconnect and take away the old unit."],
-      ["Can you replace a water heater in an emergency?", "Yes. If your geyser has failed or is leaking badly, call or WhatsApp us day or night and we will arrange the earliest available visit to replace it."],
+      ["Can you replace a water heater in an emergency?", "Yes. If your geyser has failed or is leaking badly, call or WhatsApp us between 8 AM and 8 PM and we will arrange the earliest available visit to replace it."],
       ["Is a water heater the same as a boiler or geyser?", "In most Dubai homes, yes. \"Boiler\", \"geyser\" and \"hot water tank\" usually mean the electric water heater in the bathroom or kitchen, and we install and replace all of them. If you are not sure what type you have, send us a photo on WhatsApp."],
       ["How do I know whether to replace or repair my water heater?", "If the tank itself is leaking or rusted, replacement is usually the better choice. Element, thermostat and valve faults can normally be repaired, and our water heater service team can check it first."],
       ["How much does water heater replacement cost in Dubai?", "The price depends on the size, type and brand of the new heater and the work involved. We confirm the price of the unit before we bring it, and your plumber confirms the labour before starting. There is an AED 100 visit charge, adjusted in your final bill when you go ahead."],
@@ -207,7 +208,7 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     ],
     signs: ["Water not heating or heating slowly", "Leak around the tank or pipes", "Heater tripping the breaker", "Strange noises from the heater"],
     faqs: [
-      ["Do you offer emergency water heater call-outs?", "Yes. If your geyser is leaking badly or has stopped heating, call or WhatsApp us day or night and we will send the earliest available plumber. Switch the heater off at the isolator and close its valve while you wait."],
+      ["Do you offer emergency water heater call-outs?", "Yes. If your geyser is leaking badly or has stopped heating, call or WhatsApp us between 8 AM and 8 PM and we will send the earliest available plumber. Switch the heater off at the isolator and close its valve while you wait."],
       ["Do you service Ariston water heaters?", "Yes. We service Ariston water heaters and all other brands, including element, thermostat and valve replacement."],
       ["Should I fix my water heater or replace it?", "If the tank itself is leaking or rusted, replacing it is usually better, and we can do that in the same visit. Element, thermostat and valve faults are normally worth fixing."],
       ["Why is my water heater not heating?", "Common causes are a failed heating element, a faulty thermostat, a tripped breaker or a heavily scaled tank. Our plumber tests each of these to find the fault before recommending a repair."],
@@ -284,9 +285,9 @@ export const AREA_ALIAS: Record<string, string> = {
 
 export const FAQS: [string, string][] = [
   ["What plumbing services do you offer?", "Emergency plumbing, hourly plumbing, drain blockage removal, leakage repair, leak detection, tap and mixer work, shower and toilet repairs, jet spray fitting, water heater installation and service, and water pump repair."],
-  ["Do you work 24/7?", "Yes. Call or WhatsApp us any time for emergencies anywhere in Dubai."],
-  ["Is there a 24 hour plumber near me in Dubai?", "Yes. Our 24 hour plumbers cover all major Dubai communities, day and night. Call or WhatsApp us with your area and the problem, and we confirm when a plumber can reach you."],
-  ["Is there an emergency plumber in Dubai?", "Yes. Our emergency plumbers take calls and WhatsApp messages day and night for burst pipes, overflowing toilets, sewage backups, major leaks and failed water heaters. Tell us your area and the problem and we confirm when a plumber can reach you."],
+  ["What are your opening hours?", "We work from 8 AM to 8 PM, seven days a week, including emergencies. Call or WhatsApp us in that time for any job anywhere in Dubai."],
+  ["Is there a plumber near me in Dubai?", "Yes. Our plumbers cover all major Dubai communities from 8 AM to 8 PM, seven days a week. Call or WhatsApp us with your area and the problem, and we confirm when a plumber can reach you."],
+  ["Is there an emergency plumber in Dubai?", "Yes. Our emergency plumbers take calls and WhatsApp messages from 8 AM to 8 PM, seven days a week, for burst pipes, overflowing toilets, sewage backups, major leaks and failed water heaters. Tell us your area and the problem and we confirm when a plumber can reach you."],
   ["Do you offer affordable plumbing in Dubai?", "We keep pricing clear: labour and spare parts are explained before work begins. For small jobs, a 30-minute quick fix or an hourly booking means you pay for the time you need instead of a full visit."],
   ["How is pricing worked out?", "We quote before work begins. Labour and spare parts are explained separately, so there are no surprises."],
   ["Do I pay for spare parts separately?", "Yes. Parts are charged at market rates and we confirm the cost with you before we fit anything."],

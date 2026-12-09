@@ -8,7 +8,7 @@ export const STEPS: [string, string][] = [
 export const WHY: [string, string][] = [
   ["Background-checked plumbers", "Every plumber is vetted, trained and experienced before they enter your home."],
   ["Upfront, transparent pricing", "Labour and spare parts are explained before work starts, so the final bill is no surprise."],
-  ["On time, 24/7", "We offer set arrival windows, and emergency call-outs are available day and night."],
+  ["On time, every day", "We offer set arrival windows, and emergency call-outs are available from 8 AM to 8 PM, seven days a week."],
   ["Work you can rely on", "We test every repair before leaving, and if the problem returns we come back to fix it."],
   ["Clean and respectful", "We protect floors, tidy up afterwards and treat your home as our own."],
   ["Fair market-rate parts", "Genuine spare parts at market rates, or we fit parts you have already bought."],
@@ -53,7 +53,7 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
       },
       {
         heading: "Emergency water heater and hot water tank replacement",
-        body: "A failed or leaking water heater or hot water tank can leave you without hot water and risk water damage. Call or WhatsApp us day or night, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
+        body: "A failed or leaking water heater or hot water tank can leave you without hot water and risk water damage. Call or WhatsApp us between 8 AM and 8 PM, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
       },
       {
         heading: "How a water heater change or replacement works",
@@ -199,7 +199,7 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
       },
     ],
     details: [
-      "Plumbing emergencies rarely happen at a convenient time. A pipe can burst in the middle of the night, a toilet can overflow while you’re away, or a water heater can start leaking onto a ceiling. In apartments, one uncontrolled leak can also damage the units below, so quick action matters.",
+      "Plumbing emergencies rarely happen at a convenient time. A pipe can burst at any time, a toilet can overflow while you’re away, or a water heater can start leaking onto a ceiling. In apartments, one uncontrolled leak can also damage the units below, so quick action matters.",
       "Our emergency plumbers focus first on stopping the water and limiting damage, then on a lasting repair. Where a part isn’t available on the spot, we make the situation safe and return with the right fitting as soon as possible.",
     ],
     crosslink: {

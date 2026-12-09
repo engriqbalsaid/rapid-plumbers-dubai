@@ -27,7 +27,7 @@ const areaLinks = () => list(AREAS.map((a) => link(`Plumber in ${a.name}`, `/are
 
 function home() {
   return [
-    `# ${SITE.name}: 24/7 plumbers in Dubai`,
+    `# ${SITE.name}: plumbers in Dubai`,
     "Licensed, background-checked plumbers across Dubai for emergency call-outs, leak detection and repair, drain unblocking, water heaters and bathroom fittings. Pricing is explained before work starts.",
     "## Services",
     serviceLinks(),
@@ -105,7 +105,7 @@ function about() {
 const faq = () => [`# Frequently asked questions`, ...FAQS.map(([q, a]) => `### ${q}\n\n${a}`), contactBlock()].join("\n\n");
 
 function contact() {
-  return [`# Contact ${SITE.name}`, "Call or message us any time. For emergencies, calling is fastest. To request a plumber online, use the form at " + abs("/contact") + ".", contactBlock()].join("\n\n");
+  return [`# Contact ${SITE.name}`, "Call or message us between 8 AM and 8 PM, any day of the week. For emergencies, calling is fastest. To request a plumber online, use the form at " + abs("/contact") + ".", contactBlock()].join("\n\n");
 }
 
 /** Markdown for a public path ("/", "/services/leakage-repair", ...), or null when there is none. */

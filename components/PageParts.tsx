@@ -42,7 +42,7 @@ export function BookBand({ heading = "Need a plumber in Dubai?" }: { heading?: s
       <div className="flex flex-col items-center justify-between gap-5 rounded-2xl bg-sand px-8 py-10 md:flex-row">
         <div>
           <h2 className="text-2xl font-bold text-ink">{heading}</h2>
-          <p className="mt-1 text-ink/70">Licensed plumbers, upfront pricing, available 24/7.</p>
+          <p className="mt-1 text-ink/70">Licensed plumbers, upfront pricing, open 8 AM to 8 PM every day.</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <a href={SITE.whatsapp} className="inline-flex items-center gap-2 rounded-md bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"><WhatsAppIcon size={16} /> WhatsApp Us</a>

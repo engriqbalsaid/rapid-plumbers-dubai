@@ -16,18 +16,18 @@ const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "24 Hour Plumber in Dubai | Rapid Plumbers Dubai",
+    default: "Emergency Plumber in Dubai | Rapid Plumbers Dubai",
     template: "%s | Rapid Plumbers Dubai",
   },
   description:
-    "24 hour plumbers in Dubai, day or night: emergency call-outs, leak repair, drain unblocking and water heaters, with upfront pricing. Call +971 52 827 7836.",
+    "Plumbers in Dubai, open 8 AM to 8 PM every day: emergency call-outs, leak repair, drain unblocking and water heaters, with upfront pricing. Call +971 52 827 7836.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE.url,
     siteName: SITE.name,
-    title: "24 Hour Plumber in Dubai | Rapid Plumbers Dubai",
-    description: "24 hour plumbers across Dubai for emergencies, leaks, blocked drains and water heaters.",
+    title: "Emergency Plumber in Dubai | Rapid Plumbers Dubai",
+    description: "Plumbers across Dubai for emergencies, leaks, blocked drains and water heaters, open 8 AM to 8 PM every day.",
     locale: "en_AE",
     images: [{ url: IMG.hero.src, alt: IMG.hero.alt }],
   },
