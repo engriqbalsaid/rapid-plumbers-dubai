@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Call or WhatsApp Rapid Plumbers Dubai for 24/7 plumbing help anywhere in Dubai.",
+  description: "Call or WhatsApp Rapid Plumbers Dubai for plumbing help anywhere in Dubai, 8 AM to 8 PM every day.",
   alternates: { canonical: "/contact" },
 };
 
@@ -25,12 +25,12 @@ export default function Page() {
   ] as const;
   return (
     <Shell>
-      <Ld data={pageLd("ContactPage", "/contact", "Contact Rapid Plumbers Dubai", "Call or WhatsApp Rapid Plumbers Dubai for 24/7 plumbing help anywhere in Dubai.")} />
+      <Ld data={pageLd("ContactPage", "/contact", "Contact Rapid Plumbers Dubai", "Call or WhatsApp Rapid Plumbers Dubai for plumbing help anywhere in Dubai, 8 AM to 8 PM every day.")} />
       <PageHero title="Contact Us" sub="Tell us what’s wrong — we’ll get a plumber to you." crumbs={[["Contact"]]} />
       <section className={`${wrap} grid items-start gap-10 py-12 lg:grid-cols-2`}>
         <div>
           <h2 className="text-2xl font-bold text-ink">Get in touch</h2>
-          <p className="mt-2 text-ink/70">Call or message us any time. For emergencies, calling is fastest.</p>
+          <p className="mt-2 text-ink/70">Call or message us between 8 AM and 8 PM, any day of the week. For emergencies, calling is fastest.</p>
           <div className="mt-6 grid gap-4">
             {rows.map(([Icon, l, v, h]) => {
               const inner = (<><Icon className="text-accent" /><div><p className="text-xs text-ink/50">{l}</p><p className="font-semibold text-ink">{v}</p></div></>);

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
   const title = s.metaTitle ?? `${s.name} in Dubai`;
-  const description = s.seoDescription ?? `${s.short} Licensed plumbers across Dubai, upfront pricing, 24/7 availability.`;
+  const description = s.seoDescription ?? `${s.short} Licensed plumbers across Dubai, upfront pricing, open 8 AM to 8 PM every day.`;
   return {
     title,
     description,

@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const shown = alias ?? a.name;
   // "Dubai Marina, Dubai" reads badly in a search result, so only add the city when the name lacks it.
   const title = `Plumber in ${shown}${shown.includes("Dubai") ? "" : ", Dubai"}`;
-  const description = `Plumber in ${a.name}${alias ? ` (${alias})` : ""}: plumbing services, 24/7 emergency call-outs, leak repair, drain unblocking and water heaters. Call ${SITE.phone}.`;
+  const description = `Plumber in ${a.name}${alias ? ` (${alias})` : ""}: plumbing services, emergency call-outs, leak repair, drain unblocking and water heaters. Call ${SITE.phone}.`;
   const photo = IMG[areaImages(a.slug, AREAS.indexOf(a))[0]];
   return {
     title,
@@ -40,8 +40,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!a) notFound();
   const x = AREA_EXTRA[a.slug];
   const faqs: [string, string][] = [
-    [`Is there a 24 hour plumber in ${a.name}?`, `Yes. Our 24 hour plumbers cover ${a.name} day and night. Call or WhatsApp ${SITE.phone}, tell us the problem and we confirm when a plumber can reach you.`],
-    [`Do you offer emergency plumbers in ${a.name}?`, `Yes. We take emergency calls for ${a.name} 24 hours a day, 7 days a week.`],
+    [`What are your opening hours in ${a.name}?`, `We work in ${a.name} from 8 AM to 8 PM, seven days a week. Call or WhatsApp ${SITE.phone}, tell us the problem and we confirm when a plumber can reach you.`],
+    [`Do you offer emergency plumbers in ${a.name}?`, `Yes. We take emergency calls for ${a.name} from 8 AM to 8 PM, seven days a week.`],
     [`What plumbing jobs do you handle in ${a.name}?`, `Everything from leaking taps and blocked drains to water heater installation and hidden leak detection, in ${x.homes} and offices.`],
     [`How do I book a plumber in ${a.name}?`, `Message us on WhatsApp or call ${SITE.phone}, tell us the problem and we’ll confirm a time.`],
     [`Do I pay for spare parts separately in ${a.name}?`, "Yes. Spare parts are charged at market rates and we confirm the cost before fitting them."],

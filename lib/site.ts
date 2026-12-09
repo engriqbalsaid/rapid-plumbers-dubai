@@ -43,5 +43,5 @@ export const SITE = {
     "https://www.facebook.com/toptiertechservices",
     "https://maps.google.com/maps?cid=9247773250980351581",
   ],
-  hours: "24 hours, 7 days a week",
+  hours: "8 AM – 8 PM, 7 days a week",
 };

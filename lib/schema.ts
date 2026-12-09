@@ -38,7 +38,7 @@ export function siteGraph() {
         "@id": ID.business,
         name: SITE.name,
         description:
-          "Licensed, background-checked plumbers across Dubai for emergency call-outs, leak detection and repair, drain unblocking, water heaters and bathroom fittings, available 24/7.",
+          "Licensed, background-checked plumbers across Dubai for emergency call-outs, leak detection and repair, drain unblocking, water heaters and bathroom fittings, open 8 AM to 8 PM, seven days a week.",
         url: SITE.url,
         logo: { "@type": "ImageObject", url: abs("/logo.svg") },
         image: abs(SERVICES[0].image),
@@ -50,7 +50,7 @@ export function siteGraph() {
           ...AREAS.map((a) => ({ "@type": "Place", name: `${a.name}, Dubai`, url: abs(`/areas/${a.slug}`) })),
         ],
         openingHoursSpecification: [
-          { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: "00:00", closes: "23:59" },
+          { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: "08:00", closes: "20:00" },
         ],
         contactPoint: [
           {
@@ -60,7 +60,7 @@ export function siteGraph() {
             email: SITE.email,
             areaServed: "AE",
             availableLanguage: ["English"],
-            hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: "00:00", closes: "23:59" },
+            hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: "08:00", closes: "20:00" },
           },
         ],
         hasOfferCatalog: {
