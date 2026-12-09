@@ -35,7 +35,7 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     crosslink: {
       before: "Not sure the heater needs replacing? Our ",
       slug: "water-heater-service",
-      label: "water heater service and emergency call-out",
+      label: "water heater repair and service",
       after: " team can check it first, since element, thermostat and valve faults can often be repaired.",
     },
     sections: [
@@ -57,7 +57,7 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
         body: "A failed or leaking water heater or hot water tank can leave you without hot water and risk water damage. Call or WhatsApp us day or night, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
       },
       {
-        heading: "How a water heater replacement works",
+        heading: "How a water heater change or replacement works",
         items: [
           "Power switched off at the isolator and the water supply closed",
           "Old geyser drained, disconnected and removed",
@@ -102,6 +102,21 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
       after: " service. We fit a new geyser, usually in the same visit.",
     },
     sections: [
+      {
+        heading: "Water heater repair in Dubai",
+        body: "Most water heater faults can be repaired without replacing the whole unit. We test the heating element, thermostat, safety valve and connections, explain what has failed and fix it. If the tank itself has corroded, we tell you and can fit a replacement in the same visit.",
+      },
+      {
+        heading: "Common water heater problems we fix",
+        items: [
+          "No hot water, or only lukewarm water",
+          "Water takes too long to heat",
+          "Heater trips the breaker",
+          "Leaks from the tank, pipes or valve",
+          "Dripping pressure relief valve",
+          "Rumbling or popping noises from scale",
+        ],
+      },
       {
         heading: "Ariston water heater service",
         body: "Ariston is one of the most common water heater brands in Dubai. We service Ariston storage and instant heaters, including element and thermostat replacement, safety valve replacement, leak repair and descaling.",
@@ -157,6 +172,33 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     tips: ["Choose brass if you want it to last.", "Replace the hose and angle valve together if they’re old.", "Keep the angle valve closed when the spray isn’t in use.", "Ask about installation when you order."],
   },
   "emergency-plumber": {
+    sections: [
+      {
+        heading: "Plumbing emergencies we attend in Dubai",
+        items: [
+          "Burst or leaking pipes",
+          "Overflowing toilets and tanks",
+          "Sewage or drain backups",
+          "No water to the whole home",
+          "Leaking or failed water heaters",
+          "Water coming through a ceiling",
+        ],
+      },
+      {
+        heading: "What to do while you wait for the plumber",
+        items: [
+          "Close the main water valve or the isolation valve nearest the leak",
+          "Switch off the water heater at its isolator",
+          "Keep electricity away from wet areas, and only switch off power if it is safe to do so",
+          "Move rugs, furniture and valuables away from the water",
+          "Take photos of the damage for your landlord or insurer",
+        ],
+      },
+      {
+        heading: "Emergency plumber for apartments and villas",
+        body: "In an apartment tower, one uncontrolled leak can reach the units below, so stopping the water quickly matters. In a villa, a failed pump, tank or long pipe run can leave the whole house without water. Our emergency plumbers start by stopping the water and making the area safe, then explain the repair and confirm the cost before they continue.",
+      },
+    ],
     details: [
       "Plumbing emergencies rarely happen at a convenient time. A pipe can burst in the middle of the night, a toilet can overflow while you’re away, or a water heater can start leaking onto a ceiling. In apartments, one uncontrolled leak can also damage the units below, so quick action matters.",
       "Our emergency plumbers focus first on stopping the water and limiting damage, then on a lasting repair. Where a part isn’t available on the spot, we make the situation safe and return with the right fitting as soon as possible.",
@@ -184,6 +226,35 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     tips: ["Use a hair catch in showers and basins.", "Never pour cooking oil down the kitchen sink.", "Flush only toilet paper — not wipes, even if the label says flushable.", "Clear balcony drains of leaves and dust before heavy rain."],
   },
   "leakage-repair": {
+    crosslink: {
+      before: "If you cannot see where the water is coming from, our ",
+      slug: "leak-detection",
+      label: "leak detection service",
+      after: " finds hidden leaks behind walls and under floors without breaking more than necessary.",
+    },
+    sections: [
+      {
+        heading: "Leaks we repair",
+        items: [
+          "Dripping taps and mixers",
+          "Leaking wash basins and sink traps",
+          "Shower and shower hose leaks",
+          "Geyser pipe, hose and valve leaks",
+          "Jet spray and hand shower hoses",
+          "Leaking flush tanks and angle valves",
+        ],
+      },
+      {
+        heading: "How a leak repair visit works",
+        items: [
+          "We find where the water is escaping and shut it off",
+          "The worn washer, cartridge, hose or seal is replaced",
+          "The connection is refitted and tightened correctly",
+          "The repair is tested under pressure and checked for drips",
+          "The area is dried off and left clean",
+        ],
+      },
+    ],
     details: [
       "A tap that drips once a second can waste thousands of litres a year, and a slow leak under a basin can quietly rot cabinets and ruin flooring. Fixing leaks early is almost always cheaper than repairing the damage they cause.",
       "Most leaks come from worn washers and cartridges, loose connections, cracked hoses or tired seals. We identify the source, replace the faulty part and test under pressure before we leave.",
@@ -232,6 +303,24 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
     ],
     tips: ["Close the angle valve when you’re away for long periods.", "Replace the hose at the first sign of bulging or cracks.", "Choose brass or chrome-plated brass for durability.", "Don’t overtighten plastic fittings."],
   },
+};
+
+// Related services shown at the bottom of each service page, so every page links to its closest neighbours.
+export const RELATED: Record<string, string[]> = {
+  "emergency-plumber": ["leakage-repair", "drain-blockage-removal", "water-heater-service", "leak-detection"],
+  "hourly-plumber": ["quick-fix-plumber", "tap-mixer-repair-installation", "leakage-repair"],
+  "drain-blockage-removal": ["toilet-repair", "emergency-plumber", "leak-detection"],
+  "leakage-repair": ["leak-detection", "tap-mixer-repair-installation", "emergency-plumber"],
+  "leak-detection": ["leakage-repair", "emergency-plumber", "water-pump-repair"],
+  "tap-mixer-repair-installation": ["leakage-repair", "shower-installation", "quick-fix-plumber"],
+  "shower-installation": ["tap-mixer-repair-installation", "leakage-repair", "water-heater-installation"],
+  "toilet-repair": ["drain-blockage-removal", "leakage-repair", "emergency-plumber"],
+  "jet-spray-installation": ["buy-jet-spray", "toilet-repair", "quick-fix-plumber"],
+  "buy-jet-spray": ["jet-spray-installation", "toilet-repair", "hourly-plumber"],
+  "water-heater-installation": ["water-heater-service", "emergency-plumber", "shower-installation"],
+  "water-heater-service": ["water-heater-installation", "leakage-repair", "emergency-plumber"],
+  "water-pump-repair": ["leak-detection", "emergency-plumber", "leakage-repair"],
+  "quick-fix-plumber": ["hourly-plumber", "tap-mixer-repair-installation", "leakage-repair"],
 };
 
 export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[] }> = {

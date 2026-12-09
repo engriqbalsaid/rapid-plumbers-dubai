@@ -173,8 +173,12 @@ export function Popular() {
   const items = [
     ["tap-mixer-repair-installation", "Tap & Mixer Repair", "Repair & Installation", "tap-mixer-repair-installation"],
     ["leakage-repair", "Leakage Repair", "Dry, Sealed & Safe", "leakage-repair"],
-    ["water-heater-service", "Water Heater Service", "Fast & Safe", "water-heater-service"],
+    ["water-heater-service", "Water Heater Repair", "Fast & Safe", "water-heater-service"],
     ["drain-blockage-removal", "Drain Blockage Removal", "Clear & Flowing", "drain-blockage-removal"],
+    ["water-heater-installation", "Water Heater Replacement", "New Geyser, Fitted Right", "water-heater-installation"],
+    ["shower-installation", "Shower Head Installation", "Fitted & Leak-Tested", "shower-installation"],
+    ["toilet-repair", "Toilet Repair", "Flush Tank & Blockages", "toilet-repair"],
+    ["water-pump-repair", "Water Pump Repair", "Steady Water Pressure", "water-pump-repair"],
   ];
   return (
     <section className={`${wrap} pb-14`}>
@@ -198,7 +202,7 @@ export function Popular() {
         ))}
       </div>
       <p className="mt-6 text-sm text-ink/70">
-        Need a new geyser? See our <Link href="/services/water-heater-installation" className="font-medium text-brand hover:underline">water heater installation and replacement</Link> service.
+        Need a new geyser? See our <Link href="/services/water-heater-installation" className="font-medium text-brand hover:underline">water heater installation and replacement</Link> service, or call our <Link href="/services/emergency-plumber" className="font-medium text-brand hover:underline">emergency plumber</Link> for a burst pipe or bad leak.
       </p>
     </section>
   );
@@ -260,7 +264,7 @@ export function Footer() {
         </div>
         <div>
           <h3 className="mb-3 text-sm font-bold">Services</h3>
-          <ul className={col}>{SERVICES.slice(0, 6).map((sv) => <li key={sv.slug}><Link href={`/services/${sv.slug}`} className="hover:text-white">{sv.name}</Link></li>)}</ul>
+          <ul className={col}>{SERVICES.filter((sv) => ["emergency-plumber", "leakage-repair", "leak-detection", "drain-blockage-removal", "water-heater-installation", "water-heater-service", "water-pump-repair"].includes(sv.slug)).map((sv) => <li key={sv.slug}><Link href={`/services/${sv.slug}`} className="hover:text-white">{sv.name}</Link></li>)}</ul>
         </div>
         <div>
           <h3 className="mb-3 text-sm font-bold">Contact Us</h3>
