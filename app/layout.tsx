@@ -58,7 +58,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           gtag('config', '${SITE.gaId}');${SITE.adsId ? `
           gtag('config', '${SITE.adsId}');` : ""}
         `}</Script>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
+        {/* Load gtag.js once the page has finished loading, so it doesn't compete with the page on phones.
+            Events fired before then wait in dataLayer and are sent when it loads. */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="lazyOnload" />
       </body>
     </html>
   );

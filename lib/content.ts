@@ -322,16 +322,27 @@ export const RELATED: Record<string, string[]> = {
   "quick-fix-plumber": ["hourly-plumber", "tap-mixer-repair-installation", "leakage-repair"],
 };
 
-export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[] }> = {
+// details: optional hand-written paragraphs about plumbing in that area, shown after the blurb.
+export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[]; details?: string[] }> = {
   "dubai-marina": {
     blurb: "Dubai Marina is packed with high-rise apartments and towers, where a leak in one unit can quickly affect neighbours below.",
     homes: "high-rise apartments and serviced residences",
     issues: ["Leaking taps and flush tanks in older towers", "Blocked bathroom and balcony drains", "Water heater faults", "Hidden leaks causing ceiling damp below"],
+    details: [
+      "Most plumbing calls in Dubai Marina come from apartments in towers, where pipes run inside walls, shafts and false ceilings. When damp appears on a ceiling, the leak is often in the unit above, so we start by tracing where the water is really coming from before opening anything up.",
+      "Many Marina buildings ask contractors to register with security or building management before working, and some only allow work at set times. Tell us your tower when you book and we plan the visit around its rules, so the plumber isn't kept waiting at the lobby.",
+      "Water heaters in Marina apartments are usually wall-mounted geysers above a false ceiling or inside a bathroom cupboard, and balcony and shower drains collect sand and dust. Replacing a geyser in a tight ceiling space and clearing slow balcony or shower drains are common jobs in Marina apartments.",
+    ],
   },
   "jumeirah-village-circle": {
     blurb: "JVC is a busy mix of mid-rise apartment blocks and townhouses, popular with families and tenants.",
     homes: "apartments, townhouses and villas",
     issues: ["Slow kitchen and bathroom drains", "Shower and mixer leaks", "Jet spray replacements", "Pre-handover and move-in snagging jobs"],
+    details: [
+      "Jumeirah Village Circle has a large number of newer apartment buildings alongside townhouses and villas, and many homes change tenants every year or two. That means a steady flow of move-in and move-out plumbing: dripping mixers, loose jet sprays, running flush tanks and shower heads that need replacing.",
+      "In JVC apartments, water usually comes from the building's tanks and pumps, so low pressure in one unit can be a blocked aerator, a faulty mixer or a closed valve rather than a building-wide problem. Our plumber checks the fittings in your unit first and tells you if the issue needs the building's maintenance team.",
+      "Townhouses and villas in JVC have their own water heaters and longer pipe runs, so we also handle geyser replacement, hidden leak detection and drain clearing there. If you are moving into a new JVC home, booking one hourly visit to deal with all the snagging items together usually costs less than separate call-outs.",
+    ],
   },
   "downtown-dubai": {
     blurb: "Downtown Dubai’s towers and residences need careful, tidy work that respects building rules and neighbours.",

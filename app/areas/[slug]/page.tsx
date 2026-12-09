@@ -63,6 +63,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <section className={`${wrap} py-12`}>
         <div className="max-w-3xl space-y-4 text-ink/75">
           <p className="text-lg">{x.blurb}</p>
+          {x.details?.map((d) => <p key={d.slice(0, 32)}>{d}</p>)}
           <p>Whether you live in {a.name} or run a business there, Rapid Plumbers Dubai is a call away. We regularly work in {x.homes}, and our plumbers arrive with the tools and common parts to fix most problems in a single visit, with the price confirmed before we start.</p>
         </div>
         <p className="mt-4 max-w-3xl text-ink/75">
