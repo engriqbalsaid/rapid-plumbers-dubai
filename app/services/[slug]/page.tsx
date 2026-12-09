@@ -9,7 +9,7 @@ import { IMG, SERVICE_IMG } from "@/lib/images";
 import { Gallery } from "@/components/Photo";
 import { ContactForm } from "@/components/ContactForm";
 import { AreaPills } from "@/components/AreaPills";
-import { SERVICE_EXTRA } from "@/lib/content";
+import { SERVICE_EXTRA, RELATED } from "@/lib/content";
 import { SITE } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -103,6 +103,24 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               <h2 className="flex items-center gap-2 text-xl font-bold text-ink"><Lightbulb size={20} className="text-accent" /> Helpful tips</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-ink/75">{x.tips.map((t) => <li key={t}>{t}</li>)}</ul>
             </div>
+          )}
+          {RELATED[s.slug] && (
+            <>
+              <h2 className="mt-10 text-2xl font-bold text-ink">Related plumbing services</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {RELATED[s.slug].map((r) => {
+                  const rs = SERVICES.find((y) => y.slug === r);
+                  return rs ? (
+                    <li key={r}>
+                      <Link href={`/services/${rs.slug}`} className="block rounded-xl border border-black/10 bg-white p-4 hover:border-brand">
+                        <span className="block text-sm font-semibold text-brand">{rs.name} in Dubai</span>
+                        <span className="mt-1 block text-xs text-ink/60">{rs.short}</span>
+                      </Link>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+            </>
           )}
           <h2 className="mt-10 text-2xl font-bold text-ink">How pricing works</h2>
           <p className="mt-3 text-ink/70">{x?.pricing ?? "We believe in clear pricing. Your plumber explains the labour involved and any spare parts needed before starting. Parts are charged at market rates, and if you prefer, we can fit parts you’ve already bought. Ask when you book and we’ll walk you through what to expect."}</p>

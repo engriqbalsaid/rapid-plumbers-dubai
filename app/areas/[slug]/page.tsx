@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const a = AREAS.find((x) => x.slug === slug);
   if (!a) return {};
   const alias = AREA_ALIAS[a.slug];
-  const title = `Plumber in ${alias ?? a.name}, Dubai`;
+  const shown = alias ?? a.name;
+  // "Dubai Marina, Dubai" reads badly in a search result, so only add the city when the name lacks it.
+  const title = `Plumber in ${shown}${shown.includes("Dubai") ? "" : ", Dubai"}`;
   const description = `Plumber in ${a.name}${alias ? ` (${alias})` : ""}: plumbing services, 24/7 emergency call-outs, leak repair, drain unblocking and water heaters. Call ${SITE.phone}.`;
   const photo = IMG[areaImages(a.slug, AREAS.indexOf(a))[0]];
   return {
@@ -57,12 +59,15 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <Shell>
       <Ld data={ld} />
       <Ld data={faqLd(faqs)} />
-      <PageHero title={`Plumber in ${a.name}, Dubai`} sub={`Fast, licensed plumbers serving ${a.name} residents and businesses.`} crumbs={[["Areas", "/areas"], [a.name]]} />
+      <PageHero title={`Plumber in ${a.name}${a.name.includes("Dubai") ? "" : ", Dubai"}`} sub={`Fast, licensed plumbers serving ${a.name} residents and businesses.`} crumbs={[["Areas", "/areas"], [a.name]]} />
       <section className={`${wrap} py-12`}>
         <div className="max-w-3xl space-y-4 text-ink/75">
           <p className="text-lg">{x.blurb}</p>
           <p>Whether you live in {a.name} or run a business there, Rapid Plumbers Dubai is a call away. We regularly work in {x.homes}, and our plumbers arrive with the tools and common parts to fix most problems in a single visit, with the price confirmed before we start.</p>
         </div>
+        <p className="mt-4 max-w-3xl text-ink/75">
+          Need a new geyser in {a.name}? See our <Link href="/services/water-heater-installation" className="font-medium text-brand hover:underline">water heater installation and replacement</Link>. For a burst pipe, a bad leak or a blocked drain that cannot wait, call our <Link href="/services/emergency-plumber" className="font-medium text-brand hover:underline">emergency plumber</Link> service.
+        </p>
         <h2 className="mt-12 text-2xl font-bold text-ink">Common plumbing jobs in {a.name}</h2>
         <ul className="mt-4 grid max-w-3xl gap-3 sm:grid-cols-2">
           {x.issues.map((i) => (<li key={i} className="flex items-center gap-2 text-sm font-medium text-ink/80"><CheckCircle2 size={18} className="shrink-0 text-accent" /> {i}</li>))}
