@@ -150,7 +150,7 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     slug: "water-heater-installation",
     name: "Water Heater Installation & Replacement",
     short: "New and replacement water heaters (geysers) fitted the same day, all brands including Ariston.",
-    intro: "Moving in, upgrading or replacing a geyser that has given up? Our plumbers install and replace electric storage and instant water heaters (also called geysers, boilers or hot water tanks) across Dubai, often on the same day you call. We fit all brands, including Ariston, remove the old unit and test everything before we leave.",
+    intro: "Moving in, upgrading or replacing a geyser that has given up? Our plumbers install and replace electric storage water heaters (also called geysers, boilers or hot water tanks) across Dubai, often on the same day you call. We fit all brands, including Ariston, remove the old unit and test everything before we leave.",
     metaTitle: "Water Heater Installation & Replacement",
     seoDescription: "Water heater, geyser and boiler installation and replacement in Dubai, including emergency hot water tank replacement. All brands. Call +971 52 827 7836.",
     alsoCalled: ["Geyser installation", "Boiler installation", "Hot water tank replacement", "Emergency water heater replacement"],
@@ -167,7 +167,7 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
       "Your old geyser is leaking, rusting or no longer heating",
       "You are moving into a home without a working heater",
       "You want a larger tank for a bigger family",
-      "You are switching to an instant (tankless) heater",
+      "You want a different size or brand of heater",
     ],
     faqs: [
       ["How long does water heater installation take?", "Most installations take one to two hours, including removing the old unit and testing the new one."],
