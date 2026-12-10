@@ -58,9 +58,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           gtag('config', '${SITE.gaId}');${SITE.adsId ? `
           gtag('config', '${SITE.adsId}');` : ""}
         `}</Script>
-        {/* Load gtag.js once the page has finished loading, so it doesn't compete with the page on phones.
-            Events fired before then wait in dataLayer and are sent when it loads. */}
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="lazyOnload" />
+        {/* gtag.js loads on the first tap, scroll or key press, or 8 s after the page has loaded,
+            whichever comes first, so it doesn't compete with the page for the main thread on phones.
+            The dataLayer exists from the start, so lead events fired earlier are queued and sent when it loads. */}
+        <Script id="gtag-load" strategy="afterInteractive">{`
+          (function (w, d) {
+            var done = false, ev = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+            function load() {
+              if (done) return; done = true;
+              ev.forEach(function (e) { w.removeEventListener(e, load, { passive: true }); });
+              var j = d.createElement('script'); j.async = true;
+              j.src = 'https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}';
+              d.head.appendChild(j);
+            }
+            ev.forEach(function (e) { w.addEventListener(e, load, { passive: true }); });
+            function later() { setTimeout(load, 8000); }
+            if (d.readyState === 'complete') later(); else w.addEventListener('load', later);
+          })(window, document);
+        `}</Script>
       </body>
     </html>
   );
