@@ -56,6 +56,20 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
         body: "A failed or leaking water heater or hot water tank can leave you without hot water and risk water damage. Call or WhatsApp us between 8 AM and 8 PM, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
       },
       {
+        heading: "Signs it is time to replace your water heater",
+        items: [
+          "Water leaking from the tank itself, not from a hose or valve",
+          "Rust-coloured hot water or rust on the tank body",
+          "Rumbling or popping from heavy scale inside the tank",
+          "The same heater keeps needing repairs",
+          "The tank is too small for the people now living in the home",
+        ],
+      },
+      {
+        heading: "Hot water tank replacement in apartments",
+        body: "In many Dubai apartments the water heater sits above a false ceiling or inside a bathroom cupboard. Before we bring a new unit we check the space, the access panel and the bracket, because a larger tank may not fit where the old one was. If the heater is above a ceiling, we make sure the access panel is big enough to lift the tank out and the new one in without damaging the ceiling.",
+      },
+      {
         heading: "How a water heater change or replacement works",
         items: [
           "Power switched off at the isolator and the water supply closed",
@@ -323,7 +337,8 @@ export const RELATED: Record<string, string[]> = {
 };
 
 // details: optional hand-written paragraphs about plumbing in that area, shown after the blurb.
-export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[]; details?: string[] }> = {
+// faqs: optional area-specific questions, added to the generic area FAQs.
+export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[]; details?: string[]; faqs?: [string, string][] }> = {
   "dubai-marina": {
     blurb: "Dubai Marina is packed with high-rise apartments and towers, where a leak in one unit can quickly affect neighbours below.",
     homes: "high-rise apartments and serviced residences",
@@ -332,6 +347,10 @@ export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: 
       "Most plumbing calls in Dubai Marina come from apartments in towers, where pipes run inside walls, shafts and false ceilings. When damp appears on a ceiling, the leak is often in the unit above, so we start by tracing where the water is really coming from before opening anything up.",
       "Many Marina buildings ask contractors to register with security or building management before working, and some only allow work at set times. Tell us your tower when you book and we plan the visit around its rules, so the plumber isn't kept waiting at the lobby.",
       "Water heaters in Marina apartments are usually wall-mounted geysers above a false ceiling or inside a bathroom cupboard, and balcony and shower drains collect sand and dust. Replacing a geyser in a tight ceiling space and clearing slow balcony or shower drains are common jobs in Marina apartments.",
+    ],
+    faqs: [
+      ["Why is there water on my ceiling in Dubai Marina?", "In a tower, ceiling damp usually comes from the apartment above: a leaking shower tray, toilet seal, geyser hose or pipe joint. We trace where the water is coming from before opening anything, and tell you if the repair is in the unit above so you can involve the building management."],
+      ["Can you replace a geyser above a false ceiling in a Marina apartment?", "Yes. It is one of our most common Marina jobs. We check the access panel size first, then swap the heater and leak-test every joint."],
     ],
   },
   "jumeirah-village-circle": {
@@ -343,55 +362,149 @@ export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: 
       "In JVC apartments, water usually comes from the building's tanks and pumps, so low pressure in one unit can be a blocked aerator, a faulty mixer or a closed valve rather than a building-wide problem. Our plumber checks the fittings in your unit first and tells you if the issue needs the building's maintenance team.",
       "Townhouses and villas in JVC have their own water heaters and longer pipe runs, so we also handle geyser replacement, hidden leak detection and drain clearing there. If you are moving into a new JVC home, booking one hourly visit to deal with all the snagging items together usually costs less than separate call-outs.",
     ],
+    faqs: [
+      ["Why is my water pressure low in a JVC apartment?", "In a single unit, it is usually a blocked aerator or shower head, a worn mixer cartridge or a partly closed valve. If the whole building is affected, it is a matter for the building's pump and tank maintenance team. Our plumber checks your fittings first and tells you which it is."],
+      ["Can you fix all my move-in snagging jobs in one visit in JVC?", "Yes. Book an hourly plumber and give us the list: dripping mixers, loose jet sprays, running flush tanks and shower heads can usually be done together, which costs less than separate call-outs."],
+    ],
   },
   "downtown-dubai": {
     blurb: "Downtown Dubai’s towers and residences need careful, tidy work that respects building rules and neighbours.",
     homes: "premium apartments and serviced residences",
     issues: ["Mixer and tap installation", "Concealed leak detection", "Toilet and flush tank repairs", "Water heater servicing"],
+    details: [
+      "Downtown Dubai is mostly high-rise and mid-rise apartments around the Burj Khalifa and the Boulevard, with the lower-rise Old Town buildings nearby. Bathrooms here often have concealed cisterns, wall-hung toilets and concealed shower mixers, which look clean but hide the working parts behind tiles and panels.",
+      "Repairing these fittings means working through small access panels without damaging premium finishes. Our plumbers carry the tools to reach concealed cistern mechanisms and mixer cartridges, and we tell you before the visit if a part needs to be ordered for your brand.",
+      "Most Downtown towers ask contractors to register with building management, and some need a work permit for anything beyond a small repair. Give us your building name when you book and we will tell you what it usually requires.",
+    ],
+    faqs: [
+      ["Can you repair a concealed cistern in a Downtown apartment?", "Yes. Most concealed cistern faults, such as a running flush or a slow refill, are fixed through the flush plate opening without removing tiles. If a part is needed, we confirm it and the cost before fitting it."],
+      ["Do I need a permit for plumbing work in my Downtown building?", "Small repairs usually only need contractor registration at reception. Larger jobs, such as replacing a water heater or opening a wall, may need a permit from building management. Tell us your building and we will advise."],
+    ],
   },
   "business-bay": {
     blurb: "Business Bay combines residential towers and offices, so we handle both home and commercial plumbing calls.",
     homes: "apartments, studios and offices",
     issues: ["Office pantry sink and tap leaks", "Washroom blockages", "Apartment drain clearing", "Water heater installation"],
+    details: [
+      "Business Bay is a mix of residential towers and office buildings along the Dubai Water Canal, so our calls here are split between apartments and workplaces. In apartments, the usual jobs are blocked basins and shower drains, dripping mixers and geyser faults.",
+      "In offices, most problems are in pantries and washrooms that many people use every day: blocked sinks, running urinal and toilet flushes, leaking taps and water dispensers connected to the supply. We can arrange office visits at a time that keeps disruption to a minimum within our 8 AM to 8 PM hours.",
+      "As with other tower districts, many buildings ask contractors to register with security first. Tell us your tower and unit when you book so the plumber arrives with what the building needs.",
+    ],
+    faqs: [
+      ["Do you handle office plumbing in Business Bay?", "Yes. We repair pantry sinks, washroom toilets and taps, and blocked drains in offices, as well as plumbing in apartments."],
+      ["Can you come before an office opens?", "We work from 8 AM to 8 PM every day, so an early-morning slot is usually the best way to fix office plumbing before most staff arrive."],
+    ],
   },
   "palm-jumeirah": {
     blurb: "On the Palm, salt-laden air and a mix of villas and apartments mean fittings can age faster than elsewhere.",
     homes: "villas, townhouses and beachfront apartments",
     issues: ["Corroded taps and fittings", "Outdoor and garden tap repairs", "Leak detection in larger villas", "Geyser and pipe replacement"],
+    details: [
+      "Palm Jumeirah combines villas on the fronds with apartment buildings along the trunk and the crescent. Being surrounded by sea, outdoor taps, valves and exposed fittings corrode faster than they would inland, and chrome finishes can pit within a few years.",
+      "Villas on the fronds usually have several bathrooms, garden taps and their own water heaters, so small leaks can go unnoticed in rooms that are not used every day. A whole-villa check of taps, hoses, flush tanks and geysers is a sensible job before a summer away.",
+      "Apartments on the trunk are more like other tower homes: the usual calls are blocked drains, dripping mixers and geyser replacements, with building access arranged through management or security.",
+    ],
+    faqs: [
+      ["Why do taps corrode faster on the Palm?", "Salt in the sea air attacks metal fittings, especially outdoor taps and valves. Replacing them with good-quality brass or stainless fittings and checking them once a year helps them last longer."],
+      ["Can you check my Palm villa before I travel?", "Yes. We check taps, hoses, flush tanks, the water heater and visible pipework for leaks, and tell you about anything that should be fixed before you leave the villa empty."],
+    ],
   },
   "emirates-hills": {
     blurb: "Emirates Hills’ large luxury villas often have multiple bathrooms and long pipe runs, where small leaks can go unnoticed.",
     homes: "large luxury villas",
     issues: ["Multi-bathroom leak checks", "Premium tap and mixer fitting", "Water heater service", "Drain clearing in villa lines"],
+    details: [
+      "Emirates Hills is a gated community of large private villas, many of them custom-built. A single home can have many bathrooms, a kitchen and a show kitchen, staff quarters and outdoor taps, all on long pipe runs, so a small leak in a guest bathroom can run for weeks before anyone notices.",
+      "Larger villas may have several water heaters, and some have water tanks and booster pumps. We service and replace heaters, find hidden leaks along longer pipe runs and repair pumps that struggle to keep the pressure up on upper floors.",
+      "Fittings in these homes are often premium European brands. We tell you before the visit if a cartridge or part has to be ordered, so the plumber arrives able to finish the job.",
+    ],
+    faqs: [
+      ["Can you check every bathroom in an Emirates Hills villa for leaks?", "Yes. We go room by room through taps, mixers, flush tanks, jet sprays and visible pipework, and check the water heaters, then give you a list of what needs fixing."],
+      ["Do you repair water pumps in Emirates Hills villas?", "Yes. If upstairs pressure is weak or the pump keeps cycling on and off, our water pump repair service can find the cause and fix it."],
+    ],
   },
   "arabian-ranches": {
     blurb: "Arabian Ranches is a family villa community where busy households put steady demand on plumbing.",
     homes: "family villas and townhouses",
     issues: ["Garden and outdoor tap repairs", "Blocked kitchen sinks", "Toilet cistern repairs", "Geyser replacement"],
+    details: [
+      "Arabian Ranches is a villa and townhouse community that has been lived in for many years, alongside the newer Arabian Ranches 2 and 3. In the older neighbourhoods, original fittings such as mixer cartridges, flush valves and geyser hoses are often reaching the end of their life.",
+      "Family homes here use a lot of water: busy kitchens, several bathrooms and gardens. That puts steady demand on kitchen sink drains, garden taps and water heaters, and it is common for one visit to cover a blocked sink, a leaking outdoor tap and a tired geyser.",
+      "Outdoor taps and the pipes feeding them sit in strong sun all year, so they crack and leak more often than indoor fittings. We replace them with sturdier fittings and check the supply valve while we are there.",
+    ],
+    faqs: [
+      ["Do you cover Arabian Ranches 2 and 3?", "Yes. We work across Arabian Ranches, Arabian Ranches 2 and Arabian Ranches 3."],
+      ["My garden tap keeps leaking. Can you replace it?", "Yes. We replace outdoor taps and the washers or valves behind them, and check for leaks along the pipe where it is exposed."],
+    ],
   },
   jumeirah: {
     blurb: "Jumeirah has many established villas and low-rise buildings, where older pipework is a common cause of call-outs.",
     homes: "older villas and low-rise apartments",
     issues: ["Ageing pipe and fitting leaks", "Slow drains", "Tap and mixer replacement", "Hidden leak detection"],
+    details: [
+      "Jumeirah covers Jumeirah 1, 2 and 3 along the coast, with many older villas and low-rise buildings. In homes that have been extended or renovated over the years, the pipework can be a mix of old and new, and joints between the two are a common source of leaks.",
+      "Many older villas still use roof water tanks fed by a pump, so low pressure or no water upstairs can be a pump, float valve or tank problem rather than a fault in the taps. We check the whole supply from the tank to the fitting.",
+      "Drains in older houses also tend to run slower as years of build-up narrow the pipes. Clearing the line properly with a drain machine, rather than with chemicals, usually brings the flow back.",
+    ],
+    faqs: [
+      ["Why is there no water upstairs in my Jumeirah villa?", "In villas with a roof tank, the usual causes are a pump that has stopped, a stuck float valve or an empty tank. We check the pump and the tank first, then the pipework and taps."],
+      ["Can you replace old pipework in a Jumeirah villa?", "We repair and replace leaking sections of pipe and fittings. For larger re-piping jobs, we inspect first and give you a quote before any work starts."],
+    ],
   },
   "al-barsha": {
     blurb: "Al Barsha offers a broad mix of apartments and villas close to major roads, making quick call-outs practical.",
     homes: "apartments and villas",
     issues: ["Dripping taps and mixers", "Blocked drains", "Shower head replacement", "Water heater faults"],
+    details: [
+      "Al Barsha runs from the apartment buildings of Barsha 1 near Mall of the Emirates to the villas of Barsha 2 and 3 and the newer buildings of Barsha South. So our jobs here range from a dripping mixer in a rented flat to a geyser replacement in a family villa.",
+      "In Barsha 1 apartments, the most common calls are blocked kitchen sinks and shower drains, running flush tanks and water heater faults. In the villas, we also deal with outdoor taps, roof tanks and pumps, and leaks along longer pipe runs.",
+      "Al Barsha sits close to Sheikh Zayed Road and Umm Suqeim Street, which makes it straightforward to reach from neighbouring areas. Tell us your sector and building or villa number when you book.",
+    ],
+    faqs: [
+      ["Do you work in Barsha South and Barsha Heights too?", "Yes. We cover Al Barsha 1, 2 and 3, Barsha South and Barsha Heights."],
+      ["Can you replace a water heater in an Al Barsha villa?", "Yes. We remove the old heater, fit the new one with new hoses and valves where needed, and test it before we leave."],
+    ],
   },
   "dubai-hills-estate": {
     blurb: "Dubai Hills Estate’s newer homes usually need installation and snagging work rather than major repairs.",
     homes: "newer villas, townhouses and apartments",
     issues: ["Move-in fitting installation", "Jet spray and shower fitting", "Minor leak snagging", "Water heater installation"],
+    details: [
+      "Dubai Hills Estate is a newer community, with villa clusters such as Maple and Sidra and apartment buildings around Dubai Hills Park. Many homes are only a few years old, so the work is less about worn-out fittings and more about snagging, upgrades and small installation jobs.",
+      "Typical requests are fitting a jet spray or new shower head, fixing a loose or dripping mixer, adjusting a flush that keeps running, and installing a larger water heater. New homes can also show small leaks at joints as they settle in, which are quick to fix when caught early.",
+      "If your home is still within the developer's defects period, check with them first, as some faults may be covered. For anything outside it, or for upgrades, we can help.",
+    ],
+    faqs: [
+      ["My Dubai Hills home is new. Should I call the developer or a plumber?", "If the home is still within the developer's defects period, report the fault to them first, as it may be covered. For upgrades, new fittings or anything outside that period, book us."],
+      ["Can you install fittings I bought myself?", "Yes. We fit customer-supplied taps, mixers, shower heads and jet sprays, and check every connection for leaks."],
+    ],
   },
   "jumeirah-lake-towers": {
     blurb: "JLT’s clusters of towers have lots of rental flats, where fast repairs between tenancies are common.",
     homes: "tower apartments and offices",
     issues: ["Between-tenancy plumbing checks", "Flush tank repairs", "Drain blockage removal", "Leak repair"],
+    details: [
+      "JLT's towers are grouped in clusters around the lakes, with apartments and offices sometimes in the same building. A large share of the apartments are rented, so many of our jobs here happen between tenancies, when landlords and agents want everything working before the next move-in.",
+      "Between-tenancy checks usually cover every tap, mixer, flush tank, jet spray and drain in the apartment, plus the water heater. Fixing everything in one visit avoids complaints from new tenants in their first week.",
+      "In the offices, pantry sinks and washrooms are the usual call-outs. As with other tower districts, register with the building first: tell us your cluster and tower when you book.",
+    ],
+    faqs: [
+      ["Can you do a plumbing check between tenants in JLT?", "Yes. We check every fitting, drain and the water heater, fix what we can on the spot and give you a list of anything that needs parts."],
+      ["Do you work in JLT offices?", "Yes. We repair pantry sinks, washroom toilets and taps, and blocked drains in JLT offices."],
+    ],
   },
   mirdif: {
     blurb: "Mirdif’s family villas and townhouses are used heavily, so regular small plumbing issues are common.",
     homes: "family villas and townhouses",
     issues: ["Blocked kitchen and bathroom drains", "Garden tap leaks", "Toilet repairs", "Geyser replacement"],
+    details: [
+      "Mirdif is an established family community of villas and townhouses near the airport, with newer developments such as Uptown Mirdif and the Ghoroob apartments. Homes here are lived in heavily, so kitchen sinks, toilets and water heaters see a lot of use.",
+      "Many Mirdif villas have roof tanks and pumps, gardens with outdoor taps, and extensions added over the years. Low upstairs pressure, garden tap leaks and slow drains in older sections of the house are some of the most common calls.",
+      "For family homes, one visit to deal with several small jobs at once, such as a dripping tap, a running flush and a slow sink, is usually the most cost-effective way to book.",
+    ],
+    faqs: [
+      ["Do you cover Uptown Mirdif and the Ghoroob apartments?", "Yes. We work across Mirdif, including Uptown Mirdif and the Ghoroob apartments."],
+      ["Why is my Mirdif villa's water pressure low upstairs?", "It is often the pump or the roof tank's float valve. We check those first, then the pipework and fittings."],
+    ],
   },
 };

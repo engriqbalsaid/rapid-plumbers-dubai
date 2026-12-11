@@ -16,7 +16,7 @@ const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: [
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Emergency Plumber in Dubai | Rapid Plumbers Dubai",
+    default: "Plumber in Dubai | Rapid Plumbers Dubai",
     template: "%s | Rapid Plumbers Dubai",
   },
   description:
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE.url,
     siteName: SITE.name,
-    title: "Emergency Plumber in Dubai | Rapid Plumbers Dubai",
+    title: "Plumber in Dubai | Rapid Plumbers Dubai",
     description: "Plumbers across Dubai for emergencies, leaks, blocked drains and water heaters, open 8 AM to 8 PM every day.",
     locale: "en_AE",
     images: [{ url: IMG.hero.src, alt: IMG.hero.alt }],

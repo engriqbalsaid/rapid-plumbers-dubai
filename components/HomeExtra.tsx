@@ -33,9 +33,9 @@ export function HomeAbout() {
   return (
     <section className="bg-[#fbf9f4] py-12">
       <div className={`${wrap} max-w-4xl space-y-4 text-ink/70`}>
-        <h2 className="text-3xl font-bold text-ink">Emergency Plumber in Dubai</h2>
+        <h2 className="text-3xl font-bold text-ink">Your Local Plumber in Dubai</h2>
         <p>Rapid Plumbers Dubai, operated by <a href={SITE.operatorUrl} target="_blank" rel="noopener" className="font-semibold text-brand underline">Top Tier Technical Services</a>, connects homes and businesses with licensed, background-checked plumbers who arrive on time and fix problems properly. Whether it’s a dripping tap, a blocked drain, a hidden leak or a burst pipe, we have a plumber for it.</p>
-        <p>Plumbing problems don’t wait, so we are open from 8 AM to 8 PM, seven days a week. Our plumbers take calls and WhatsApp messages in those hours for burst pipes, overflowing toilets, sewage backing up, no water or any leak you can’t stop. Tell us your area and the problem, and we confirm when a plumber can reach you before anyone is sent.</p>
+        <p>Plumbing problems don’t wait, so we are open from 8 AM to 8 PM, seven days a week. For urgent jobs, our <Link href="/services/emergency-plumber" className="font-semibold text-brand underline">emergency plumber</Link> service takes calls and WhatsApp messages in those hours for burst pipes, overflowing toilets, sewage backing up, no water or any leak you can’t stop. Tell us your area and the problem, and we confirm when a plumber can reach you before anyone is sent.</p>
         <p>We keep pricing clear — labour and spare parts are explained before work begins — and we test every repair before we leave. Our team works across villas, apartments, offices and shops in every major Dubai community, with emergency call-outs from 8 AM to 8 PM every day.</p>
         <p>Explore our <Link href="/services" className="font-semibold text-brand underline">plumbing services</Link>, check the <Link href="/areas" className="font-semibold text-brand underline">areas we cover</Link>, or <Link href="/contact" className="font-semibold text-brand underline">contact us</Link> to book a plumber today.</p>
       </div>

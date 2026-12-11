@@ -46,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     [`How do I book a plumber in ${a.name}?`, `Message us on WhatsApp or call ${SITE.phone}, tell us the problem and we’ll confirm a time.`],
     [`Do I pay for spare parts separately in ${a.name}?`, "Yes. Spare parts are charged at market rates and we confirm the cost before fitting them."],
     [`Are your plumbers background-checked?`, "Yes. Every plumber is vetted and trained before working in your home."],
+    ...(x.faqs ?? []),
   ];
   const ld = {
     "@context": "https://schema.org",

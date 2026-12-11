@@ -21,9 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = SERVICES.find((x) => x.slug === slug);
   if (!s) return {};
   const title = s.metaTitle ?? `${s.name} in Dubai`;
+  // The layout appends " | Rapid Plumbers Dubai"; skip it when the result would be cut off in search results.
+  const fullTitle = `${title} | ${SITE.name}`.length > 60 ? { absolute: title } : title;
   const description = s.seoDescription ?? `${s.short} Licensed plumbers across Dubai, upfront pricing, open 8 AM to 8 PM every day.`;
   return {
-    title,
+    title: fullTitle,
     description,
     alternates: { canonical: `/services/${s.slug}` },
     openGraph: { title, description, url: `/services/${s.slug}`, images: [{ url: s.image, alt: s.imageAlt }] },

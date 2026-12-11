@@ -29,7 +29,7 @@ export function Hero() {
           Fast. Reliable. Affordable.
         </span>
         <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-ink sm:text-6xl">
-          Emergency Plumbers <br /> in Dubai
+          Plumbers <br /> in Dubai
         </h1>
         <p className="mt-6 max-w-md text-lg text-ink/70">
           Plumbing help you can count on: licensed plumbers across Dubai, at your door fast —
