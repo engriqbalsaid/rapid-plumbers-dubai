@@ -160,9 +160,9 @@ const BASE: Omit<Service, "image" | "imageAlt">[] = [
     name: "Water Heater Installation & Replacement",
     short: "New and replacement water heaters (geysers) fitted the same day, all brands including Ariston.",
     intro: "Moving in, upgrading or replacing a geyser that has given up? Our plumbers install and replace electric storage water heaters (also called geysers, boilers or hot water tanks) across Dubai, often on the same day you call. We fit all brands, including Ariston, remove the old unit and test everything before we leave.",
-    metaTitle: "Water Heater Replacement & Installation in Dubai",
+    metaTitle: "Water Heater & Geyser Replacement in Dubai | Installation",
     seoDescription: "Water heater, geyser and boiler installation and replacement in Dubai, including emergency hot water tank replacement. All brands. Call +971 52 827 7836.",
-    alsoCalled: ["Geyser installation", "Boiler installation", "Hot water tank replacement", "Emergency water heater replacement"],
+    alsoCalled: ["Geyser installation", "Geyser replacement", "Boiler installation", "Hot water tank replacement", "Emergency water heater replacement"],
     badges: ["Same-day installation", "All brands incl. Ariston", "Old unit removed", "Leak-tested before we leave"],
     includes: [
       "Wall mounting on a secure bracket",

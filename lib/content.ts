@@ -52,6 +52,18 @@ export const SERVICE_EXTRA: Record<string, ServiceExtra> = {
         body: "If your geyser is leaking from the tank, rusting or no longer heating, replacing it is usually the better option. We remove the old unit, fit the new one in the same visit and make sure the valves and connections are in good condition, so you are not left without hot water.",
       },
       {
+        heading: "Geyser installation in a home with no heater",
+        body: "Some new or refurbished homes have the pipework for a geyser but no heater fitted. Before installing, our plumber checks that the wall or ceiling can take the weight of a full tank, that there is a working electrical isolator nearby and that the pressure relief valve can drain safely. If anything is missing, we tell you what is needed before we start.",
+      },
+      {
+        heading: "Boiler installation service: what \"boiler\" means in Dubai",
+        body: "In Dubai, \"boiler\" usually means the electric water heater (geyser) that supplies hot water to a bathroom or kitchen, not a gas central-heating boiler. When you book a boiler installation, we fit an electric storage water heater, connect it to the hot and cold supply and the electrical isolator, and test it before we leave.",
+      },
+      {
+        heading: "Storage geysers and tankless (instant) water heaters",
+        body: "Most Dubai homes use a storage geyser, which keeps a tank of water hot and suits showers and baths. A tankless or instant water heater heats water only as it flows, so it takes up less space, but it needs a suitable electrical supply and can struggle to supply more than one outlet at a time. If you are considering an instant heater, ask us when you book and we will tell you whether it suits your bathroom or kitchen.",
+      },
+      {
         heading: "Emergency water heater and hot water tank replacement",
         body: "A failed or leaking water heater or hot water tank can leave you without hot water and risk water damage. Call or WhatsApp us between 8 AM and 8 PM, tell us the heater type and size if you know it, and we will arrange the earliest available visit to replace it. Switch the heater off at the isolator and close the isolation valve while you wait.",
       },
@@ -338,7 +350,9 @@ export const RELATED: Record<string, string[]> = {
 
 // details: optional hand-written paragraphs about plumbing in that area, shown after the blurb.
 // faqs: optional area-specific questions, added to the generic area FAQs.
-export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[]; details?: string[]; faqs?: [string, string][] }> = {
+// sections: optional hand-written local sections shown under their own headings.
+// metaDescription: optional search description replacing the generated one (keep under 160 characters).
+export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: string[]; details?: string[]; sections?: { heading: string; body: string }[]; metaDescription?: string; faqs?: [string, string][] }> = {
   "dubai-marina": {
     blurb: "Dubai Marina is packed with high-rise apartments and towers, where a leak in one unit can quickly affect neighbours below.",
     homes: "high-rise apartments and serviced residences",
@@ -348,9 +362,26 @@ export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: 
       "Many Marina buildings ask contractors to register with security or building management before working, and some only allow work at set times. Tell us your tower when you book and we plan the visit around its rules, so the plumber isn't kept waiting at the lobby.",
       "Water heaters in Marina apartments are usually wall-mounted geysers above a false ceiling or inside a bathroom cupboard, and balcony and shower drains collect sand and dust. Replacing a geyser in a tight ceiling space and clearing slow balcony or shower drains are common jobs in Marina apartments.",
     ],
+    metaDescription: "Plumber in Dubai Marina for tower apartments: ceiling leaks, geyser replacement, blocked drains, taps and toilets. 8 AM to 8 PM daily. Call +971 52 827 7836.",
+    sections: [
+      {
+        heading: "Water pressure on high and low floors",
+        body: "Tall Marina towers pump water up to tanks or booster sets and often fit pressure-reducing valves on lower floors. On a high floor, weak pressure in one bathroom is often a scaled shower head, aerator or mixer cartridge. On a lower floor, very strong pressure can wear out hoses and flush valves early. We check the fittings in your apartment and tell you if the cause is in the building's system instead.",
+      },
+      {
+        heading: "Kitchen and balcony drains in Marina apartments",
+        body: "Kitchen sinks in towers drain into a shared stack, so grease and food waste can slow your sink long before it fully blocks. Balcony drains facing the sea collect wind-blown sand and dust, and can overflow onto the floor in heavy rain. We clear the line from your apartment side and flush it until water runs freely.",
+      },
+      {
+        heading: "Booking a plumber for a Marina tower",
+        body: "Send us the tower name, the unit number and a photo of the problem on WhatsApp. Visitor parking is limited in many Marina towers, so tell us if the building has a contractor bay or a loading area. With that information, the plumber can register with security on arrival and bring the right parts, which usually means the job is done in one visit.",
+      },
+    ],
     faqs: [
       ["Why is there water on my ceiling in Dubai Marina?", "In a tower, ceiling damp usually comes from the apartment above: a leaking shower tray, toilet seal, geyser hose or pipe joint. We trace where the water is coming from before opening anything, and tell you if the repair is in the unit above so you can involve the building management."],
       ["Can you replace a geyser above a false ceiling in a Marina apartment?", "Yes. It is one of our most common Marina jobs. We check the access panel size first, then swap the heater and leak-test every joint."],
+      ["Why is the water pressure weak in my Dubai Marina apartment?", "If only one tap or shower is weak, it is usually a scaled aerator, shower head or mixer cartridge, which we can clean or replace. If every outlet is weak, the cause may be a valve in your apartment or the building's booster pumps, and we tell you which so you know whether to involve building management."],
+      ["Who pays for a leak between two Marina apartments?", "That depends on where the leak starts and on your tenancy or building rules. We find the source and give you a clear explanation of what failed and where, which you can share with your landlord, neighbour or building management."],
     ],
   },
   "jumeirah-village-circle": {
@@ -362,9 +393,26 @@ export const AREA_EXTRA: Record<string, { blurb: string; homes: string; issues: 
       "In JVC apartments, water usually comes from the building's tanks and pumps, so low pressure in one unit can be a blocked aerator, a faulty mixer or a closed valve rather than a building-wide problem. Our plumber checks the fittings in your unit first and tells you if the issue needs the building's maintenance team.",
       "Townhouses and villas in JVC have their own water heaters and longer pipe runs, so we also handle geyser replacement, hidden leak detection and drain clearing there. If you are moving into a new JVC home, booking one hourly visit to deal with all the snagging items together usually costs less than separate call-outs.",
     ],
+    metaDescription: "Plumber in JVC (Jumeirah Village Circle) for apartments and townhouses: leaks, blocked drains, geysers, mixers and jet sprays. Call +971 52 827 7836.",
+    sections: [
+      {
+        heading: "Plumbing in JVC apartments",
+        body: "Most JVC homes are in low- and mid-rise apartment buildings spread across the community's numbered districts. The usual calls are dripping mixers, running flush tanks, loose jet sprays, slow basin and shower drains, and geysers that have stopped heating. Many buildings ask contractors to sign in at reception, so tell us the building name and district when you book.",
+      },
+      {
+        heading: "Townhouses and villas in JVC",
+        body: "JVC townhouses and villas usually have two or three bathrooms, a kitchen and outdoor taps, each with its own water heater or shared geyser. Leaks under a ground-floor bathroom or behind a kitchen unit can go unnoticed until the skirting or tiles stain, so we check the hoses, valves and visible pipework around the source before recommending a repair.",
+      },
+      {
+        heading: "Drain smells in ground-floor and podium units",
+        body: "A bad smell from a floor drain or basin is common in ground-floor JVC apartments and in bathrooms that are not used every day. It usually comes from a floor trap that has dried out or a waste pipe that is partly blocked. Running water into unused drains once a week helps, and if the smell stays, our plumber can clear the line and check the trap.",
+      },
+    ],
     faqs: [
       ["Why is my water pressure low in a JVC apartment?", "In a single unit, it is usually a blocked aerator or shower head, a worn mixer cartridge or a partly closed valve. If the whole building is affected, it is a matter for the building's pump and tank maintenance team. Our plumber checks your fittings first and tells you which it is."],
       ["Can you fix all my move-in snagging jobs in one visit in JVC?", "Yes. Book an hourly plumber and give us the list: dripping mixers, loose jet sprays, running flush tanks and shower heads can usually be done together, which costs less than separate call-outs."],
+      ["Do you cover every district in JVC?", "Yes. We work across Jumeirah Village Circle, in apartment buildings, townhouses and villas. Tell us your building or villa number and district when you book so the plumber can find you quickly."],
+      ["Why does my JVC bathroom drain smell?", "Usually because the floor trap has dried out in a bathroom that is not used often, or because hair and soap are building up in the waste pipe. Run water into the drain first. If the smell comes back, we can clear the pipe and check the trap."],
     ],
   },
   "downtown-dubai": {

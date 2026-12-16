@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const shown = alias ?? a.name;
   // "Dubai Marina, Dubai" reads badly in a search result, so only add the city when the name lacks it.
   const title = `Plumber in ${shown}${shown.includes("Dubai") ? "" : ", Dubai"}`;
-  const description = `Plumber in ${a.name}${alias ? ` (${alias})` : ""}: plumbing services, emergency call-outs, leak repair, drain unblocking and water heaters. Call ${SITE.phone}.`;
+  const description = AREA_EXTRA[a.slug]?.metaDescription ?? `Plumber in ${a.name}${alias ? ` (${alias})` : ""}: plumbing services, emergency call-outs, leak repair, drain unblocking and water heaters. Call ${SITE.phone}.`;
   const photo = IMG[areaImages(a.slug, AREAS.indexOf(a))[0]];
   return {
     title,
@@ -65,6 +65,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="max-w-3xl space-y-4 text-ink/75">
           <p className="text-lg">{x.blurb}</p>
           {x.details?.map((d) => <p key={d.slice(0, 32)}>{d}</p>)}
+          {x.sections?.map((sec) => (
+            <div key={sec.heading} className="space-y-2 pt-2">
+              <h2 className="text-xl font-bold text-ink">{sec.heading}</h2>
+              <p>{sec.body}</p>
+            </div>
+          ))}
           <p>Whether you live in {a.name} or run a business there, Rapid Plumbers Dubai is a call away. We regularly work in {x.homes}, and our plumbers arrive with the tools and common parts to fix most problems in a single visit, with the price confirmed before we start.</p>
         </div>
         <p className="mt-4 max-w-3xl text-ink/75">
