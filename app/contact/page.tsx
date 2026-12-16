@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import { Phone, Mail, MapPin, Clock, Building2 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { Shell } from "@/components/Shell";
@@ -8,11 +9,11 @@ import { ContactForm } from "@/components/ContactForm";
 import { FAQS } from "@/lib/data";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoOverride("/contact", {
   title: "Contact Us",
   description: "Call or WhatsApp Rapid Plumbers Dubai for plumbing help anywhere in Dubai, 8 AM to 8 PM every day.",
   alternates: { canonical: "/contact" },
-};
+});
 
 export default function Page() {
   const rows = [

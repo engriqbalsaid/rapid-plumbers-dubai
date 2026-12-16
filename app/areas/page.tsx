@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, HowSteps, WhyUs, wrap } from "@/components/PageParts";
 import { AREAS } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoOverride("/areas", {
   title: "Areas We Serve in Dubai",
   description: "Plumbers in Dubai Marina, JVC, Downtown, Business Bay, Palm Jumeirah, Emirates Hills and more.",
   alternates: { canonical: "/areas" },
-};
+});
 
 export default function Page() {
   return (

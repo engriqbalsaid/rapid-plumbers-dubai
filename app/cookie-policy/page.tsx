@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import { LegalPage } from "@/components/Legal";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoOverride("/cookie-policy", {
   title: "Cookie Policy",
   description: "How the Rapid Plumbers Dubai website uses cookies and similar technologies, and how you can control them.",
   alternates: { canonical: "/cookie-policy" },
-};
+});
 
 export default function Page() {
   return (

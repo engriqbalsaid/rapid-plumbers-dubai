@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import { LegalPage } from "@/components/Legal";
 import { SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoOverride("/terms-of-service", {
   title: "Terms of Service",
   description: "The terms that apply when you use the Rapid Plumbers Dubai website and book our plumbing services.",
   alternates: { canonical: "/terms-of-service" },
-};
+});
 
 export default function Page() {
   return (

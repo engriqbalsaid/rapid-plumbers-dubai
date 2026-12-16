@@ -3,7 +3,7 @@ import { Plus_Jakarta_Sans, Caveat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { SITE } from "@/lib/site";
-import { IMG } from "@/lib/images";
+import { HOME_OPEN_GRAPH, HOME_TWITTER } from "@/lib/home-meta";
 import { CookieBanner } from "@/components/CookieBanner";
 import { LeadClickTracker } from "@/components/LeadClickTracker";
 import { WebMcp } from "@/components/WebMcp";
@@ -22,16 +22,8 @@ export const metadata: Metadata = {
   description:
     "Plumbers in Dubai, open 8 AM to 8 PM every day: emergency call-outs, leak repair, drain unblocking and water heaters, with upfront pricing. Call +971 52 827 7836.",
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: SITE.url,
-    siteName: SITE.name,
-    title: "Plumber in Dubai | Rapid Plumbers Dubai",
-    description: "Plumbers across Dubai for emergencies, leaks, blocked drains and water heaters, open 8 AM to 8 PM every day.",
-    locale: "en_AE",
-    images: [{ url: IMG.hero.src, alt: IMG.hero.alt }],
-  },
-  twitter: { card: "summary_large_image", images: [IMG.hero.src] },
+  openGraph: HOME_OPEN_GRAPH,
+  twitter: HOME_TWITTER,
 };
 
 export const viewport: Viewport = { themeColor: "#0b4d43" };
