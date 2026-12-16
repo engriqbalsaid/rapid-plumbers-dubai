@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
@@ -26,12 +27,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = `Plumber in ${shown}${shown.includes("Dubai") ? "" : ", Dubai"}`;
   const description = AREA_EXTRA[a.slug]?.metaDescription ?? `Plumber in ${a.name}${alias ? ` (${alias})` : ""}: plumbing services, emergency call-outs, leak repair, drain unblocking and water heaters. Call ${SITE.phone}.`;
   const photo = IMG[areaImages(a.slug, AREAS.indexOf(a))[0]];
-  return {
+  return withSeoOverride(`/areas/${a.slug}`, {
     title,
     description,
     alternates: { canonical: `/areas/${a.slug}` },
     openGraph: { title, description, url: `/areas/${a.slug}`, images: [{ url: photo.src, alt: photo.alt }] },
-  };
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

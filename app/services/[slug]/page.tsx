@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Lightbulb } from "lucide-react";
@@ -24,12 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // The layout appends " | Rapid Plumbers Dubai"; skip it when the result would be cut off in search results.
   const fullTitle = `${title} | ${SITE.name}`.length > 60 ? { absolute: title } : title;
   const description = s.seoDescription ?? `${s.short} Licensed plumbers across Dubai, upfront pricing, open 8 AM to 8 PM every day.`;
-  return {
+  return withSeoOverride(`/services/${s.slug}`, {
     title: fullTitle,
     description,
     alternates: { canonical: `/services/${s.slug}` },
     openGraph: { title, description, url: `/services/${s.slug}`, images: [{ url: s.image, alt: s.imageAlt }] },
-  };
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

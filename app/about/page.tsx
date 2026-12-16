@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import { CheckCircle2 } from "lucide-react";
 import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, HowSteps, WhyUs, Ld, wrap } from "@/components/PageParts";
@@ -7,11 +8,11 @@ import { SITE } from "@/lib/site";
 import { Photo, Gallery } from "@/components/Photo";
 import { IMG, type ImgKey } from "@/lib/images";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoOverride("/about", {
   title: "About Us",
   description: "Rapid Plumbers Dubai: background-checked plumbers, upfront pricing and on-time service across Dubai.",
   alternates: { canonical: "/about" },
-};
+});
 
 const values: [string, string][] = [
   ["Honesty", "We tell you what’s wrong, what it takes to fix and what it will cost — before we start."],

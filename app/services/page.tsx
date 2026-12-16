@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withSeoOverride } from "@/lib/seo-overrides";
 import Link from "next/link";
 import { Shell } from "@/components/Shell";
 import { PageHero, BookBand, HowSteps, WhyUs, Faq, faqLd, Ld, wrap } from "@/components/PageParts";
@@ -6,11 +7,11 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 import { pageLd, serviceListLd } from "@/lib/schema";
 import { SERVICES, FAQS } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withSeoOverride("/services", {
   title: "Plumbing Services in Dubai",
   description: "Emergency plumbing, drain blockage removal, leakage repair, leak detection, tap, shower, toilet and water heater services across Dubai.",
   alternates: { canonical: "/services" },
-};
+});
 
 export default function Page() {
   return (
