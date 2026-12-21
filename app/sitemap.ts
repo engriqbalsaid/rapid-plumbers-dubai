@@ -10,6 +10,14 @@ const imgs = (keys: ImgKey[]) => [...new Set(keys)].map((k) => `${SITE.url}${IMG
 // changed later are listed with the date of that change (update when a page's content changes).
 const LAST_UPDATED = new Date("2026-10-19");
 const CHANGED = "2026-12-09"; // home, every service page (related-services links) and every area page (new title and links)
+// Service pages whose content changed after CHANGED.
+const SERVICE_CHANGED: Record<string, string> = {
+  "toilet-repair": "2026-12-21",
+  "drain-blockage-removal": "2026-12-21",
+  "leak-detection": "2026-12-21",
+  "jet-spray-installation": "2026-12-21",
+  "water-heater-installation": "2026-12-21",
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (
@@ -19,7 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images?: string[],
   ) => ({
     url: `${SITE.url}${path}`,
-    lastModified: path === "" || path.startsWith("/services/") || path.startsWith("/areas/") ? new Date(CHANGED) : LAST_UPDATED,
+    lastModified: SERVICE_CHANGED[path.replace("/services/", "")]
+      ? new Date(SERVICE_CHANGED[path.replace("/services/", "")])
+      : path === "" || path.startsWith("/services/") || path.startsWith("/areas/")
+        ? new Date(CHANGED)
+        : LAST_UPDATED,
     changeFrequency,
     priority,
     ...(images && { images }),

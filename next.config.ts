@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         destination: "/services/water-heater-installation",
         permanent: true,
       },
+      // Renamed: the old name said 24-7, but call-outs run 8 AM to 8 PM.
+      {
+        source: "/images/work/emergency-plumber-dubai-24-7.jpg",
+        destination: "/images/work/emergency-plumber-dubai.jpg",
+        permanent: true,
+      },
     ];
   },
 };

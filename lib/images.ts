@@ -5,7 +5,7 @@ export const IMG = {
   hero: w("plumber-fixing-under-sink-leak-dubai", "Rapid Plumbers Dubai plumber in green uniform fixing an under-sink leak"),
   about: w("professional-plumber-pipe-repair-dubai", "Professional plumber repairing a sink pipe in a Dubai home"),
   cta: w("plumber-repairing-kitchen-faucet-dubai", "Plumber repairing a kitchen faucet in a Dubai apartment"),
-  emergency: w("emergency-plumber-dubai-24-7", "Emergency plumber in Dubai fixing a leak under a bathroom sink"),
+  emergency: w("emergency-plumber-dubai", "Emergency plumber in Dubai fixing a leak under a bathroom sink"),
   kitchenTap: w("kitchen-tap-repair-plumber-dubai", "Plumber repairing a kitchen tap in a Dubai apartment"),
   underSinkLeak: w("under-sink-pipe-leak-repair-dubai", "Plumber repairing a leaking pipe under a sink"),
   toiletCistern: w("toilet-flush-tank-repair-dubai", "Plumber repairing a toilet flush tank"),
