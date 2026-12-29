@@ -17,7 +17,23 @@ const SERVICE_CHANGED: Record<string, string> = {
   "leak-detection": "2026-12-21",
   "jet-spray-installation": "2026-12-21",
   "water-heater-installation": "2026-12-21",
+  "tap-mixer-repair-installation": "2026-12-11",
 };
+// Home and area pages changed after CHANGED: 11 Dec (home no longer competes with the emergency
+// page; every area page deepened), 16 Dec (Dubai Marina and JVC deepened again).
+const HOME_CHANGED = "2026-12-11";
+const AREA_DEFAULT = "2026-12-11";
+const AREA_CHANGED: Record<string, string> = {
+  "dubai-marina": "2026-12-16",
+  "jumeirah-village-circle": "2026-12-16",
+};
+
+function lastChanged(path: string): Date {
+  if (path === "") return new Date(HOME_CHANGED);
+  if (path.startsWith("/services/")) return new Date(SERVICE_CHANGED[path.slice("/services/".length)] ?? CHANGED);
+  if (path.startsWith("/areas/")) return new Date(AREA_CHANGED[path.slice("/areas/".length)] ?? AREA_DEFAULT);
+  return LAST_UPDATED;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (
@@ -27,11 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images?: string[],
   ) => ({
     url: `${SITE.url}${path}`,
-    lastModified: SERVICE_CHANGED[path.replace("/services/", "")]
-      ? new Date(SERVICE_CHANGED[path.replace("/services/", "")])
-      : path === "" || path.startsWith("/services/") || path.startsWith("/areas/")
-        ? new Date(CHANGED)
-        : LAST_UPDATED,
+    lastModified: lastChanged(path),
     changeFrequency,
     priority,
     ...(images && { images }),
